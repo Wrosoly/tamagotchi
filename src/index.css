@@ -21,3 +21,119 @@ body {
   font-size: 28px;
   font-weight: 800;
 }
+
+.pet-card {
+  margin-top: 16px;
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, #d9ecff, #fff4fb);
+  text-align: center;
+  box-shadow: 0 8px 0 #e8d9c7;
+}
+
+.pet-card h2 {
+  margin: 4px 0 12px;
+  font-size: 24px;
+}
+
+.pet {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.pet-sad {
+  animation-duration: 4s;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.bar {
+  height: 16px;
+  border-radius: 99px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: #7cc48a;
+  transition: width 0.4s;
+}
+
+.energy {
+  margin: 8px 0 0;
+  font-weight: 800;
+}
+
+h3 {
+  margin: 28px 0 12px;
+  font-size: 20px;
+}
+
+.habits {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.habit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 0 #e8d9c7;
+  font: inherit;
+  font-size: 17px;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.habit:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #e8d9c7;
+}
+
+.habit.done {
+  background: #e3f6e6;
+  box-shadow: 0 5px 0 #b9dfc0;
+}
+
+.habit.done .name {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.icon {
+  font-size: 26px;
+}
+
+.name {
+  flex: 1;
+}
+
+.check {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #e8d9c7;
+  font-weight: 800;
+  color: #fff;
+}
+
+.done .check {
+  border-color: #7cc48a;
+  background: #7cc48a;
+}
