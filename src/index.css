@@ -137,3 +137,87 @@ h3 {
   border-color: #7cc48a;
   background: #7cc48a;
 }
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stars {
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: #fff;
+  font-weight: 800;
+  box-shadow: 0 4px 0 #e8d9c7;
+}
+
+.colors {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  cursor: pointer;
+}
+
+.swatch.picked {
+  outline: 3px solid #3b2f4a;
+}
+
+h3 small {
+  opacity: 0.5;
+}
+
+.habits li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remove {
+  border: none;
+  background: none;
+  font-size: 22px;
+  color: #3b2f4a;
+  opacity: 0.3;
+  cursor: pointer;
+}
+
+.remove:hover {
+  opacity: 0.8;
+}
+
+.add {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.add input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 3px solid #e8d9c7;
+  border-radius: 20px;
+  font: inherit;
+  font-size: 16px;
+}
+
+.add button {
+  padding: 0 20px;
+  border: none;
+  border-radius: 20px;
+  background: #7cc48a;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #5ea26c;
+}
