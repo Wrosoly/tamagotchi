@@ -2,7 +2,7 @@ import Pet from './Pet'
 
 const scenery = ['🏠', '🌳', '🚏', '🌷', '🏡', '🌲', '🌳', '🌻', '🏘️', '🌳']
 
-export default function Today({ t, goals, stars, worn, onToggle, onCloset }) {
+export default function Today({ t, goals, stars, worn, say, onToggle, onCloset }) {
   const left = goals.filter((g) => !g.done).length
   const progress = goals.length ? (goals.length - left) / goals.length : 0
   const arrived = goals.length > 0 && left === 0
@@ -22,6 +22,7 @@ export default function Today({ t, goals, stars, worn, onToggle, onCloset }) {
         <div className="walker">
           <Pet worn={worn} walking={!arrived} happy={arrived} />
         </div>
+        {say && <p className="bubble">{say}</p>}
         <span className="stars">⭐ {stars}</span>
         <button className="round closet-btn" onClick={onCloset} aria-label="Open closet">
           🎒

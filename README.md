@@ -1,14 +1,15 @@
 # Sprout Pal
 
-A habit tracker for kids with a virtual pet. Finish your daily habits to give your pal energy, earn stars and help it grow.
+A habit tracker for kids with a virtual pet, in English and Chinese. Pip the fox walks to school while you finish your daily goals, and every goal brings it closer.
 
 ## Features
 
-- Pet whose mood follows how many habits are done today
-- One star per finished habit, and a new level every 10 stars
-- Add and remove your own habits
-- Choose the pet's color
-- Progress is saved in the browser and the habits reset each new day
+- Walk to school scene that moves forward as goals get done
+- Daily goals that reset each morning, plus your own custom goals
+- One star per finished goal, and outfits in the closet that unlock with stars
+- Day streak for finishing every goal
+- English and Chinese, switched from the Me tab
+- Progress is saved in the browser
 
 ## Run
 
