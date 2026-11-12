@@ -1,12 +1,3 @@
-export const startGoals = [
-  { id: 1, key: 'water', time: 'anytime', icon: '💧', tint: '#dff0ff', done: false },
-  { id: 2, key: 'lunch', time: 'afternoon', icon: '🥪', tint: '#e3f6e0', done: false },
-  { id: 3, key: 'bag', time: 'evening', icon: '🎒', tint: '#ffe6e6', done: false },
-  { id: 4, key: 'teeth', time: 'morning', icon: '🪥', tint: '#efe6ff', done: false },
-]
-
-export const tints = ['#dff0ff', '#e3f6e0', '#ffe6e6', '#efe6ff', '#fff3d6']
-
 export const items = [
   { id: 'bow', emoji: '🎀', slot: 'head', cost: 0, x: 140, y: 48, size: 40 },
   { id: 'glasses', emoji: '👓', slot: 'face', cost: 0, x: 100, y: 92, size: 60 },
@@ -26,3 +17,30 @@ export const slots = [
   { id: 'neck', icon: '🧣' },
   { id: 'back', icon: '🎒' },
 ]
+
+export const needs = [
+  { id: 'hunger', icon: '🍎' },
+  { id: 'fun', icon: '🎾' },
+  { id: 'energy', icon: '⚡' },
+  { id: 'clean', icon: '🫧' },
+]
+
+const clamp = (n) => Math.max(0, Math.min(100, n))
+
+export function newPet(now = Date.now()) {
+  return { hunger: 80, fun: 80, energy: 80, clean: 80, asleep: false, last: now }
+}
+
+export function live(pet, now) {
+  const minutes = (now - pet.last) / 60000
+  const next = {
+    ...pet,
+    last: now,
+    hunger: clamp(pet.hunger - minutes * (pet.asleep ? 1 : 3)),
+    fun: clamp(pet.fun - minutes * (pet.asleep ? 0 : 2)),
+    energy: clamp(pet.energy + minutes * (pet.asleep ? 8 : -1.5)),
+    clean: clamp(pet.clean - minutes),
+  }
+  if (next.asleep && next.energy === 100) next.asleep = false
+  return next
+}

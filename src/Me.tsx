@@ -1,21 +1,11 @@
-import { useState } from 'react'
 import Pet from './Pet'
 
-export default function Me({ t, stats, goals, worn, onLang, onAdd, onRemove }) {
-  const [name, setName] = useState('')
-
-  function submit(e) {
-    e.preventDefault()
-    if (!name.trim()) return
-    onAdd(name.trim())
-    setName('')
-  }
-
+export default function Me({ t, stats, worn, onLang }) {
   return (
     <div className="me">
       <section className="profile">
         <div className="profile-pet">
-          <Pet worn={worn} happy />
+          <Pet worn={worn} mood="happy" />
         </div>
         <h2>{t.pet}</h2>
         <button className="lang" onClick={onLang}>
@@ -32,29 +22,6 @@ export default function Me({ t, stats, goals, worn, onLang, onAdd, onRemove }) {
           </div>
         ))}
       </div>
-
-      <h3>{t.myGoals}</h3>
-      <ul className="goals">
-        {goals.map((g) => (
-          <li key={g.id} className="goal">
-            <span className="goal-icon" style={{ background: g.tint }}>
-              {g.icon}
-            </span>
-            <span className="goal-text">
-              <strong>{g.key ? t[g.key] : g.name}</strong>
-              <small>{t[g.time]}</small>
-            </span>
-            <button className="remove" onClick={() => onRemove(g.id)} aria-label={t.remove}>
-              ✕
-            </button>
-          </li>
-        ))}
-      </ul>
-
-      <form className="add" onSubmit={submit}>
-        <input id="new-goal" value={name} onChange={(e) => setName(e.target.value)} placeholder={t.newGoal} />
-        <button>{t.add}</button>
-      </form>
     </div>
   )
 }
