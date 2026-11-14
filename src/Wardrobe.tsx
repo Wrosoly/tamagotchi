@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Pet from './Pet'
 import { items, slots } from './data'
 
-export default function Wardrobe({ t, worn, stars, onDone }) {
+export default function Wardrobe({ t, kind, worn, stars, onDone }) {
   const [picked, setPicked] = useState(worn)
   const [slot, setSlot] = useState('all')
   const [tip, setTip] = useState('')
@@ -33,7 +33,7 @@ export default function Wardrobe({ t, worn, stars, onDone }) {
         <div className="floor" />
         <div className="rug" />
         <div className="model">
-          <Pet worn={picked} mood="happy" />
+          <Pet kind={kind} worn={picked} mood="happy" />
         </div>
       </section>
 

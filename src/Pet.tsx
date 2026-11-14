@@ -95,6 +95,42 @@ const fox = (
   </>
 )
 
+const sahur = (
+  <>
+    <rect x="84" y="186" width="10" height="24" rx="5" fill="url(#paw)" />
+    <rect x="106" y="186" width="10" height="24" rx="5" fill="url(#paw)" />
+    <path d="M58 132 L34 162" stroke="#8a5a32" strokeWidth="8" strokeLinecap="round" />
+    <rect x="56" y="34" width="88" height="160" rx="22" fill="url(#wood)" />
+    <ellipse cx="100" cy="36" rx="44" ry="12" fill="#ecc28c" />
+    <ellipse cx="100" cy="36" rx="30" ry="7" fill="none" stroke="#c9915a" strokeWidth="2" />
+    <ellipse cx="100" cy="36" rx="14" ry="3" fill="none" stroke="#c9915a" strokeWidth="2" />
+    <path d="M70 150 Q74 170 70 186 M128 60 Q124 72 128 84 M126 150 Q131 166 127 180" stroke="#8a5a32" strokeWidth="3" opacity="0.35" fill="none" strokeLinecap="round" />
+    <path d="M142 132 L166 118" stroke="#8a5a32" strokeWidth="8" strokeLinecap="round" />
+    <path d="M160 152 L170 154 L190 70 Q188 54 174 56 Z" fill="url(#bat)" />
+    <circle cx="166" cy="120" r="7" fill="#b07a45" />
+  </>
+)
+
+const dragon = (
+  <>
+    <path d="M62 142 L20 110 L30 136 L16 150 L40 156 L62 164 Z M138 142 L180 110 L170 136 L184 150 L160 156 L138 164 Z" fill="url(#wing)" />
+    <path d="M134 176 C180 178 196 140 182 110 L172 124 C176 146 156 158 132 156 Z" fill="url(#scale)" />
+    <path d="M182 110 L194 100 L188 120 Z" fill="#7d5fe0" />
+    <rect x="78" y="180" width="18" height="28" rx="9" fill="url(#claw)" />
+    <rect x="104" y="180" width="18" height="28" rx="9" fill="url(#claw)" />
+    <ellipse cx="100" cy="160" rx="42" ry="36" fill="url(#scale)" />
+    <ellipse cx="100" cy="166" rx="26" ry="24" fill="url(#belly)" />
+    <path d="M80 158 Q100 164 120 158 M78 172 Q100 178 122 172" stroke="#e0b94f" strokeWidth="3" fill="none" />
+    <path d="M70 52 Q58 22 74 12 Q74 34 86 46 Z M130 52 Q142 22 126 12 Q126 34 114 46 Z" fill="url(#horn)" />
+    <ellipse cx="100" cy="92" rx="58" ry="50" fill="url(#scale)" />
+    <path d="M92 44 L100 30 L108 44 Z" fill="#7d5fe0" />
+    <ellipse cx="100" cy="114" rx="34" ry="20" fill="#b9f2a6" />
+    <ellipse cx="78" cy="60" rx="18" ry="8" fill="#fff" opacity="0.35" transform="rotate(-20 78 60)" />
+  </>
+)
+
+const bodies = { fox, sahur, dragon }
+
 function Face({ mood }) {
   return (
     <>
@@ -126,7 +162,7 @@ function Face({ mood }) {
   )
 }
 
-export default function Pet({ worn = [], mood = 'okay' }) {
+export default function Pet({ kind = 'fox', worn = [], mood = 'okay' }) {
   return (
     <svg className={`pet ${mood}`} viewBox="0 0 200 220">
       <defs>
@@ -163,10 +199,40 @@ export default function Pet({ worn = [], mood = 'okay' }) {
           <stop offset="0" stopColor="#555a80" />
           <stop offset="1" stopColor="#1d2036" />
         </linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#8a5a32" />
+          <stop offset="0.4" stopColor="#dca56b" />
+          <stop offset="1" stopColor="#a8723f" />
+        </linearGradient>
+        <linearGradient id="bat" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#f3d3a2" />
+          <stop offset="1" stopColor="#c9915a" />
+        </linearGradient>
+        <radialGradient id="scale" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#a6f290" />
+          <stop offset="0.6" stopColor="#57c75c" />
+          <stop offset="1" stopColor="#2f8f3e" />
+        </radialGradient>
+        <radialGradient id="belly" cx="0.4" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#fff8d2" />
+          <stop offset="1" stopColor="#f3d26e" />
+        </radialGradient>
+        <radialGradient id="claw" cx="0.35" cy="0.3" r="0.8">
+          <stop offset="0" stopColor="#4fae55" />
+          <stop offset="1" stopColor="#1f6a2c" />
+        </radialGradient>
+        <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#c6abff" />
+          <stop offset="1" stopColor="#7d5fe0" />
+        </linearGradient>
+        <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset="1" stopColor="#e2cba0" />
+        </linearGradient>
       </defs>
       <ellipse cx="100" cy="210" rx="52" ry="7" fill="#000" opacity="0.15" />
       {worn.map((id) => behind[id] && <g key={id}>{behind[id]}</g>)}
-      {fox}
+      {bodies[kind]}
       <Face mood={mood} />
       {worn.map((id) => front[id] && <g key={id}>{front[id]}</g>)}
     </svg>

@@ -1,13 +1,13 @@
 import Pet from './Pet'
 
-export default function Me({ t, stats, worn, onLang }) {
+export default function Me({ t, kind, stats, worn, onLang, onChange }) {
   return (
     <div className="me">
       <section className="profile">
         <div className="profile-pet">
-          <Pet worn={worn} mood="happy" />
+          <Pet kind={kind} worn={worn} mood="happy" />
         </div>
-        <h2>{t.pet}</h2>
+        <h2>{t.names[kind]}</h2>
         <button className="lang" onClick={onLang}>
           🌐 {t.otherLang}
         </button>
@@ -22,6 +22,10 @@ export default function Me({ t, stats, worn, onLang }) {
           </div>
         ))}
       </div>
+
+      <button className="lang change" onClick={onChange}>
+        🔄 {t.change}
+      </button>
     </div>
   )
 }

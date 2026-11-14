@@ -18,6 +18,12 @@ export const slots = [
   { id: 'back', icon: '🎒' },
 ]
 
+export const kinds = [
+  { id: 'fox', icon: '🦊' },
+  { id: 'sahur', icon: '🪵' },
+  { id: 'dragon', icon: '🐉' },
+]
+
 export const needs = [
   { id: 'hunger', icon: '🍎' },
   { id: 'fun', icon: '🎾' },
@@ -28,7 +34,17 @@ export const needs = [
 const clamp = (n) => Math.max(0, Math.min(100, n))
 
 export function newPet(now = Date.now()) {
-  return { hunger: 80, fun: 80, energy: 80, clean: 80, asleep: false, last: now }
+  return {
+    hunger: 80,
+    fun: 80,
+    energy: 80,
+    clean: 80,
+    asleep: false,
+    poops: 0,
+    born: now,
+    last: now,
+    nextPoop: now + 180000,
+  }
 }
 
 export function live(pet, now) {
@@ -39,7 +55,11 @@ export function live(pet, now) {
     hunger: clamp(pet.hunger - minutes * (pet.asleep ? 1 : 3)),
     fun: clamp(pet.fun - minutes * (pet.asleep ? 0 : 2)),
     energy: clamp(pet.energy + minutes * (pet.asleep ? 8 : -1.5)),
-    clean: clamp(pet.clean - minutes),
+    clean: clamp(pet.clean - minutes * (1 + pet.poops * 2)),
+  }
+  if (!pet.asleep && now > pet.nextPoop) {
+    next.poops = Math.min(pet.poops + 1, 3)
+    next.nextPoop = now + 180000
   }
   if (next.asleep && next.energy === 100) next.asleep = false
   return next

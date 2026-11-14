@@ -1,7 +1,7 @@
 import Pet from './Pet'
 import { needs } from './data'
 
-export default function Home({ t, pet, stars, worn, say, onAct, onCloset }) {
+export default function Home({ t, kind, pet, stars, worn, say, onAct, onCloset }) {
   const low = needs.find((n) => pet[n.id] < 25)
   const mood = pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
   function tilt(e) {
@@ -18,8 +18,13 @@ export default function Home({ t, pet, stars, worn, say, onAct, onCloset }) {
         <div className="floor" />
         <div className="rug" />
         <div className="model">
-          <Pet worn={worn} mood={mood} />
+          <Pet kind={kind} worn={worn} mood={mood} />
         </div>
+        {Array.from({ length: pet.poops }, (_, i) => (
+          <span key={i} className="poop" style={{ left: `${[12, 76, 24][i]}%` }}>
+            💩
+          </span>
+        ))}
         {pet.asleep && <span className="zzz">💤</span>}
         {bubble && <p className="bubble">{bubble}</p>}
         <span className="stars">⭐ {stars}</span>

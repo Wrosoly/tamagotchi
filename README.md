@@ -1,15 +1,16 @@
 # Sprout Pal
 
-A habit tracker for kids with a virtual pet, in English and Chinese. Pip the fox walks to school while you finish your daily goals, and every goal brings it closer.
+A virtual pet in the spirit of a Tamagotchi, in English and Chinese. Pick a pet, then keep it fed, happy, rested and clean.
 
 ## Features
 
-- Walk to school scene that moves forward as goals get done
-- Daily goals that reset each morning, plus your own custom goals
-- One star per finished goal, and outfits in the closet that unlock with stars
-- Day streak for finishing every goal
+- Three pets to choose from: Pip the fox, Tung Tung Tung Sahur and Ember the dragon
+- Food, fun, energy and cleanliness drop over time, even while the app is closed
+- Feed, play, sleep and wash buttons, with lights off while the pet sleeps
+- Poops appear every few minutes and make the pet dirty faster until you wash it
+- Stars for taking care of the pet unlock outfits in the closet
 - English and Chinese, switched from the Me tab
-- Progress is saved in the browser
+- Everything is saved in the browser
 
 ## Run
 

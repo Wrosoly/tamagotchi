@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
-import { items, live, newPet } from './data'
+import Pick from './Pick'
+import { items, kinds, live, newPet } from './data'
 import { strings } from './strings'
 
 const defaults = {
+  kind: null,
   pet: newPet(),
   stars: 0,
   worn: ['glasses'],
@@ -17,7 +19,7 @@ const random = (list) => list[Math.floor(Math.random() * list.length)]
 function load() {
   try {
     const saved = { ...defaults, ...JSON.parse(localStorage.getItem('sprout-pal-pet')) }
-    return { ...saved, pet: live(saved.pet, Date.now()) }
+    return { ...saved, pet: live({ ...newPet(), ...saved.pet }, Date.now()) }
   } catch {
     return defaults
   }
@@ -61,7 +63,7 @@ export default function App() {
     } else if (kind === 'play') {
       if (pet.energy < 15) setSay(t.tired)
       else care({ fun: Math.min(100, pet.fun + 20), energy: pet.energy - 10 }, pet.fun < 90, random(t.played))
-    } else if (kind === 'wash') care({ clean: 100 }, pet.clean < 90, t.washed)
+    } else if (kind === 'wash') care({ clean: 100, poops: 0 }, pet.clean < 90 || pet.poops > 0, t.washed)
   }
 
   function dress(picked) {
@@ -70,15 +72,34 @@ export default function App() {
     setTab('home')
   }
 
+  function pick(kind) {
+    setData({ ...data, kind, pet: newPet() })
+    setSay(t.hello(t.names[kind]))
+    setTab('home')
+  }
+
+  const toggleLang = () => setData({ ...data, lang: data.lang === 'en' ? 'zh' : 'en' })
+
   const stats = [
     ['⭐', data.stars, t.stars],
+    ['🎂', t.ageText(Math.floor((Date.now() - pet.born) / 60000)), t.age],
     ['👕', `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
   ]
+
+  if (!data.kind) {
+    return (
+      <div className="app">
+        <main className="screen">
+          <Pick t={t} onPick={pick} onLang={toggleLang} />
+        </main>
+      </div>
+    )
+  }
 
   if (tab === 'closet') {
     return (
       <div className="app">
-        <Wardrobe t={t} worn={data.worn} stars={data.stars} onDone={dress} />
+        <Wardrobe t={t} kind={data.kind} worn={data.worn} stars={data.stars} onDone={dress} />
       </div>
     )
   }
@@ -89,6 +110,7 @@ export default function App() {
         {tab === 'home' ? (
           <Home
             t={t}
+            kind={data.kind}
             pet={pet}
             stars={data.stars}
             worn={data.worn}
@@ -99,9 +121,11 @@ export default function App() {
         ) : (
           <Me
             t={t}
+            kind={data.kind}
             stats={stats}
             worn={data.worn}
-            onLang={() => setData({ ...data, lang: data.lang === 'en' ? 'zh' : 'en' })}
+            onLang={toggleLang}
+            onChange={() => setData({ ...data, kind: null })}
           />
         )}
       </main>
@@ -115,7 +139,7 @@ export default function App() {
           {t.closet}
         </button>
         <button className={tab === 'me' ? 'active' : ''} onClick={() => setTab('me')}>
-          <span>🦊</span>
+          <span>{kinds.find((k) => k.id === data.kind).icon}</span>
           {t.me}
         </button>
       </nav>
