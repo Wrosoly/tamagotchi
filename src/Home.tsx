@@ -4,12 +4,18 @@ import { needs } from './data'
 export default function Home({ t, pet, stars, worn, say, onAct, onCloset }) {
   const low = needs.find((n) => pet[n.id] < 25)
   const mood = pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
+  function tilt(e) {
+    const box = e.currentTarget.getBoundingClientRect()
+    e.currentTarget.style.setProperty('--turn', `${((e.clientX - box.left) / box.width - 0.5) * 30}deg`)
+  }
+
   const bubble = say || (low && !pet.asleep ? t.wants[low.id] : '')
 
   return (
     <>
-      <section className={pet.asleep ? 'house night' : 'house'}>
+      <section className={pet.asleep ? 'house night' : 'house'} onPointerMove={tilt}>
         <div className="window" />
+        <div className="floor" />
         <div className="rug" />
         <div className="model">
           <Pet worn={worn} mood={mood} />
@@ -36,19 +42,19 @@ export default function Home({ t, pet, stars, worn, say, onAct, onCloset }) {
         </div>
 
         <div className="actions">
-          <button onClick={() => onAct('feed')} disabled={pet.asleep}>
+          <button className="feed" onClick={() => onAct('feed')} disabled={pet.asleep}>
             <span>🍎</span>
             {t.feed}
           </button>
-          <button onClick={() => onAct('play')} disabled={pet.asleep}>
+          <button className="play" onClick={() => onAct('play')} disabled={pet.asleep}>
             <span>🎾</span>
             {t.play}
           </button>
-          <button onClick={() => onAct('sleep')}>
+          <button className="sleep" onClick={() => onAct('sleep')}>
             <span>{pet.asleep ? '☀️' : '🌙'}</span>
             {pet.asleep ? t.wake : t.sleep}
           </button>
-          <button onClick={() => onAct('wash')} disabled={pet.asleep}>
+          <button className="wash" onClick={() => onAct('wash')} disabled={pet.asleep}>
             <span>🛁</span>
             {t.wash}
           </button>

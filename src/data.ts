@@ -1,13 +1,13 @@
 export const items = [
-  { id: 'bow', emoji: '🎀', slot: 'head', cost: 0, x: 140, y: 48, size: 40 },
-  { id: 'glasses', emoji: '👓', slot: 'face', cost: 0, x: 100, y: 92, size: 60 },
-  { id: 'scarf', emoji: '🧣', slot: 'neck', cost: 0, x: 100, y: 140, size: 50 },
-  { id: 'cap', emoji: '🧢', slot: 'head', cost: 3, x: 100, y: 38, size: 58 },
-  { id: 'backpack', emoji: '🎒', slot: 'back', cost: 5, x: 150, y: 166, size: 44 },
-  { id: 'shades', emoji: '🕶️', slot: 'face', cost: 8, x: 100, y: 90, size: 60 },
-  { id: 'flower', emoji: '🌼', slot: 'head', cost: 10, x: 62, y: 46, size: 36 },
-  { id: 'crown', emoji: '👑', slot: 'head', cost: 15, x: 100, y: 34, size: 52 },
-  { id: 'medal', emoji: '🏅', slot: 'neck', cost: 20, x: 100, y: 150, size: 34 },
+  { id: 'bow', emoji: '🎀', slot: 'head', cost: 0 },
+  { id: 'glasses', emoji: '👓', slot: 'face', cost: 0 },
+  { id: 'scarf', emoji: '🧣', slot: 'neck', cost: 0 },
+  { id: 'cap', emoji: '🧢', slot: 'head', cost: 3 },
+  { id: 'backpack', emoji: '🎒', slot: 'back', cost: 5 },
+  { id: 'shades', emoji: '🕶️', slot: 'face', cost: 8 },
+  { id: 'flower', emoji: '🌼', slot: 'head', cost: 10 },
+  { id: 'crown', emoji: '👑', slot: 'head', cost: 15 },
+  { id: 'medal', emoji: '🏅', slot: 'neck', cost: 20 },
 ]
 
 export const slots = [

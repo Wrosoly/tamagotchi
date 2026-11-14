@@ -29,7 +29,6 @@ export default function App() {
   const [say, setSay] = useState('')
   const t = strings[data.lang]
   const { pet } = data
-  const worn = items.filter((i) => data.worn.includes(i.id))
 
   useEffect(() => {
     const timer = setInterval(() => setData((d) => ({ ...d, pet: live(d.pet, Date.now()) })), 1000)
@@ -92,7 +91,7 @@ export default function App() {
             t={t}
             pet={pet}
             stars={data.stars}
-            worn={worn}
+            worn={data.worn}
             say={say}
             onAct={act}
             onCloset={() => setTab('closet')}
@@ -101,7 +100,7 @@ export default function App() {
           <Me
             t={t}
             stats={stats}
-            worn={worn}
+            worn={data.worn}
             onLang={() => setData({ ...data, lang: data.lang === 'en' ? 'zh' : 'en' })}
           />
         )}

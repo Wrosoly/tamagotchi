@@ -30,9 +30,10 @@ export default function Wardrobe({ t, worn, stars, onDone }) {
         <h2>{t.closet}</h2>
         <span className="stars">⭐ {stars}</span>
         <div className="window" />
+        <div className="floor" />
         <div className="rug" />
         <div className="model">
-          <Pet worn={items.filter((i) => picked.includes(i.id))} mood="happy" />
+          <Pet worn={picked} mood="happy" />
         </div>
       </section>
 
