@@ -8,6 +8,7 @@ A virtual pet in the spirit of a Tamagotchi, in English and Chinese. Pick a pet,
 - Food, fun, energy and cleanliness drop over time, even while the app is closed
 - Feed, play, sleep and wash buttons, with lights off while the pet sleeps
 - Poops appear every few minutes and make the pet dirty faster until you wash it
+- If food stays empty for 30 minutes the pet dies, and you can choose a new one
 - Stars for taking care of the pet unlock outfits in the closet
 - English and Chinese, switched from the Me tab
 - Everything is saved in the browser

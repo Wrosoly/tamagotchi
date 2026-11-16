@@ -80,9 +80,12 @@ export default function App() {
 
   const toggleLang = () => setData({ ...data, lang: data.lang === 'en' ? 'zh' : 'en' })
 
+  const age = t.ageText(Math.floor(((pet.dead ? pet.diedAt : Date.now()) - pet.born) / 60000))
+  const restart = () => setData({ ...data, kind: null })
+
   const stats = [
     ['⭐', data.stars, t.stars],
-    ['🎂', t.ageText(Math.floor((Date.now() - pet.born) / 60000)), t.age],
+    ['🎂', age, t.age],
     ['👕', `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
   ]
 
@@ -112,20 +115,23 @@ export default function App() {
             t={t}
             kind={data.kind}
             pet={pet}
+            age={age}
             stars={data.stars}
             worn={data.worn}
             say={say}
             onAct={act}
             onCloset={() => setTab('closet')}
+            onRestart={restart}
           />
         ) : (
           <Me
             t={t}
             kind={data.kind}
+            dead={pet.dead}
             stats={stats}
             worn={data.worn}
             onLang={toggleLang}
-            onChange={() => setData({ ...data, kind: null })}
+            onChange={restart}
           />
         )}
       </main>

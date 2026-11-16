@@ -41,18 +41,24 @@ export function newPet(now = Date.now()) {
     clean: 80,
     asleep: false,
     poops: 0,
+    hungrySince: 0,
+    dead: false,
     born: now,
     last: now,
     nextPoop: now + 180000,
   }
 }
 
+export const starveTime = 30 * 60000
+
 export function live(pet, now) {
+  if (pet.dead) return pet
   const minutes = (now - pet.last) / 60000
+  const hungerRate = pet.asleep ? 1 : 3
   const next = {
     ...pet,
     last: now,
-    hunger: clamp(pet.hunger - minutes * (pet.asleep ? 1 : 3)),
+    hunger: clamp(pet.hunger - minutes * hungerRate),
     fun: clamp(pet.fun - minutes * (pet.asleep ? 0 : 2)),
     energy: clamp(pet.energy + minutes * (pet.asleep ? 8 : -1.5)),
     clean: clamp(pet.clean - minutes * (1 + pet.poops * 2)),
@@ -62,5 +68,11 @@ export function live(pet, now) {
     next.nextPoop = now + 180000
   }
   if (next.asleep && next.energy === 100) next.asleep = false
+  if (next.hunger > 0) next.hungrySince = 0
+  else if (!pet.hungrySince) next.hungrySince = pet.last + (pet.hunger / hungerRate) * 60000
+  if (next.hungrySince && now - next.hungrySince > starveTime) {
+    next.dead = true
+    next.diedAt = next.hungrySince + starveTime
+  }
   return next
 }

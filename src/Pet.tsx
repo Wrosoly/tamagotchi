@@ -3,6 +3,7 @@ const mouths = {
   okay: 'M90 117 Q100 125 110 117',
   sad: 'M90 122 Q100 113 110 122',
   sleep: 'M95 119 Q100 122 105 119',
+  dead: 'M90 120 L110 120',
 }
 
 const petals = [0, 72, 144, 216, 288].map((a) => [Math.cos((a * Math.PI) / 180) * 9, Math.sin((a * Math.PI) / 180) * 9])
@@ -134,7 +135,9 @@ const bodies = { fox, sahur, dragon }
 function Face({ mood }) {
   return (
     <>
-      {mood === 'sleep' ? (
+      {mood === 'dead' ? (
+        <path d="M70 82 L86 98 M86 82 L70 98 M114 82 L130 98 M130 82 L114 98" stroke="#2b2d4a" strokeWidth="4" strokeLinecap="round" />
+      ) : mood === 'sleep' ? (
         <path d="M68 90 Q78 98 88 90 M112 90 Q122 98 132 90" stroke="#2b2d4a" strokeWidth="4" fill="none" strokeLinecap="round" />
       ) : (
         <g className="eyes">

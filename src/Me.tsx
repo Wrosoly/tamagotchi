@@ -1,11 +1,11 @@
 import Pet from './Pet'
 
-export default function Me({ t, kind, stats, worn, onLang, onChange }) {
+export default function Me({ t, kind, dead, stats, worn, onLang, onChange }) {
   return (
     <div className="me">
       <section className="profile">
         <div className="profile-pet">
-          <Pet kind={kind} worn={worn} mood="happy" />
+          <Pet kind={kind} worn={worn} mood={dead ? 'dead' : 'happy'} />
         </div>
         <h2>{t.names[kind]}</h2>
         <button className="lang" onClick={onLang}>
