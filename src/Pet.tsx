@@ -1,163 +1,229 @@
-const mouths = {
-  happy: 'M88 116 Q100 134 112 116 Z',
-  okay: 'M90 117 Q100 125 110 117',
-  sad: 'M90 122 Q100 113 110 122',
-  sleep: 'M95 119 Q100 122 105 119',
-  dead: 'M90 120 L110 120',
+import { useId } from 'react'
+import { kinds } from './data'
+
+const INK = '#151833'
+
+const tones = {
+  paper: ['#f3f6ff', '#a7b6ea'],
+  deep: ['#2c3270', '#1a1e4a'],
+  red: ['#ff3355', '#b81d3c'],
+  silver: ['#e4e9ff', '#8f9bd0'],
+  gold: ['#ffd23f', '#c99a12'],
 }
 
-const petals = [0, 72, 144, 216, 288].map((a) => [Math.cos((a * Math.PI) / 180) * 9, Math.sin((a * Math.PI) / 180) * 9])
+const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`
+
+const box = (x, y, w, h, r) =>
+  `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}Z`
+
+function Part({ d, tone = 'paper', shift = 7 }) {
+  const id = useId().replace(/\W/g, '')
+  const [fill, shade] = tones[tone]
+  return (
+    <g>
+      <clipPath id={id}>
+        <path d={d} />
+      </clipPath>
+      <g clipPath={`url(#${id})`}>
+        <path d={d} fill={shade} />
+        <path d={d} fill={fill} transform={`translate(${-shift} ${-shift})`} />
+      </g>
+      <path d={d} fill="none" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
+    </g>
+  )
+}
+
+function Ink({ d, w = 3, color = INK }) {
+  return <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
+}
+
+function Strap({ d }) {
+  return (
+    <>
+      <Ink d={d} w={10} />
+      <Ink d={d} w={5} color={tones.deep[0]} />
+    </>
+  )
+}
 
 const behind = {
-  backpack: <rect x="44" y="128" width="112" height="70" rx="24" fill="url(#red)" />,
+  backpack: <Part d={box(44, 128, 112, 70, 24)} tone="deep" />,
 }
 
 const front = {
-  backpack: (
-    <path d="M72 132 Q64 160 70 190 M128 132 Q136 160 130 190" stroke="#b72f35" strokeWidth="7" fill="none" strokeLinecap="round" />
-  ),
+  backpack: <Strap d="M72 132 Q64 160 70 190 M128 132 Q136 160 130 190" />,
   scarf: (
-    <g>
-      <path d="M56 133 Q100 153 144 133 L146 148 Q100 172 54 148 Z" fill="url(#red)" />
-      <path d="M60 140 Q100 158 140 140" stroke="#fff" strokeWidth="3" opacity="0.5" fill="none" />
-      <path d="M114 152 L128 192 Q120 197 110 194 L102 156 Z" fill="url(#red)" />
-      <path d="M108 176 L124 172 M112 186 L126 182" stroke="#fff" strokeWidth="3" opacity="0.5" />
-      <ellipse cx="108" cy="155" rx="10" ry="9" fill="#e5484d" />
-    </g>
+    <>
+      <Part d="M56 133 Q100 153 144 133 L146 148 Q100 172 54 148 Z" tone="red" shift={5} />
+      <Part d="M114 152 L128 192 Q120 197 110 194 L102 156 Z" tone="red" shift={4} />
+      <Ink d="M60 141 Q100 159 140 141 M108 176 L123 172 M111 186 L125 182" w={2.5} color="#f3f6ff" />
+      <Part d={ell(108, 155, 10, 9)} tone="red" shift={3} />
+    </>
   ),
   medal: (
-    <g>
-      <path d="M84 132 L100 164 L116 132" stroke="url(#blue)" strokeWidth="8" fill="none" strokeLinejoin="round" />
-      <circle cx="100" cy="172" r="13" fill="url(#gold)" />
-      <circle cx="100" cy="172" r="7" fill="none" stroke="#fff" strokeWidth="2" opacity="0.7" />
-    </g>
+    <>
+      <Strap d="M84 132 L100 162 L116 132" />
+      <Part d={ell(100, 172, 13, 13)} tone="silver" shift={4} />
+      <Ink d={ell(100, 172, 6, 6)} w={2} />
+    </>
   ),
   glasses: (
-    <g stroke="#2b2d4a" strokeWidth="4" strokeLinecap="round">
-      <circle cx="78" cy="90" r="16" fill="#cfe9ff" fillOpacity="0.35" />
-      <circle cx="122" cy="90" r="16" fill="#cfe9ff" fillOpacity="0.35" />
-      <path d="M94 89 Q100 84 106 89 M62 88 L44 84 M138 88 L156 84" fill="none" />
-    </g>
+    <>
+      <circle cx="78" cy="91" r="16" fill="#cfe0ff" opacity="0.25" />
+      <circle cx="122" cy="91" r="16" fill="#cfe0ff" opacity="0.25" />
+      <Ink d={`${ell(78, 91, 16, 16)} ${ell(122, 91, 16, 16)} M94 89 Q100 84 106 89 M62 88 L44 84 M138 88 L156 84`} w={4} />
+    </>
   ),
   shades: (
-    <g>
-      <rect x="59" y="78" width="38" height="25" rx="11" fill="url(#shade)" />
-      <rect x="103" y="78" width="38" height="25" rx="11" fill="url(#shade)" />
-      <path d="M97 87 Q100 83 103 87 M59 86 L44 82 M141 86 L156 82" stroke="#1d2036" strokeWidth="4" fill="none" strokeLinecap="round" />
-      <path d="M66 84 L74 84 M110 84 L118 84" stroke="#fff" strokeWidth="3" opacity="0.6" strokeLinecap="round" />
-    </g>
+    <>
+      <Part d={box(59, 79, 38, 24, 9)} tone="deep" shift={4} />
+      <Part d={box(103, 79, 38, 24, 9)} tone="deep" shift={4} />
+      <Ink d="M97 87 Q100 83 103 87 M59 86 L44 82 M141 86 L156 82" w={4} />
+      <Ink d="M66 86 L76 86 M110 86 L120 86" w={3} color="#f3f6ff" />
+    </>
   ),
   bow: (
-    <g>
-      <path d="M138 54 L116 40 Q108 54 116 68 Z M138 54 L160 40 Q168 54 160 68 Z" fill="url(#pink)" />
-      <circle cx="138" cy="54" r="7" fill="#ef5f93" />
-    </g>
+    <>
+      <Part d="M138 56 L132 78 L140 74 L146 80 Z" tone="deep" shift={3} />
+      <Part d="M138 54 L114 40 Q106 54 114 68 Z" tone="deep" shift={4} />
+      <Part d="M138 54 L162 40 Q170 54 162 68 Z" tone="deep" shift={4} />
+      <Part d={ell(138, 54, 7, 7)} tone="deep" shift={2} />
+    </>
   ),
-  cap: (
-    <g>
-      <path d="M64 60 Q66 22 100 20 Q134 22 136 60 Z" fill="url(#blue)" />
-      <ellipse cx="120" cy="58" rx="36" ry="8" fill="#2a6fc4" />
-      <circle cx="100" cy="21" r="5" fill="#2a6fc4" />
-      <path d="M78 34 Q88 26 98 26" stroke="#fff" strokeWidth="4" opacity="0.4" fill="none" strokeLinecap="round" />
-    </g>
+  hat: (
+    <>
+      <Part d={ell(100, 50, 64, 13)} tone="deep" shift={4} />
+      <Part d="M68 48 Q94 30 106 -4 Q114 16 146 18 Q122 26 132 48 Q100 56 68 48 Z" tone="deep" />
+      <Part d="M70 38 Q100 46 130 38 L131 47 Q100 55 69 47 Z" tone="red" shift={2} />
+    </>
   ),
   crown: (
-    <g>
-      <path d="M72 48 L74 18 L88 32 L100 10 L112 32 L126 18 L128 48 Z" fill="url(#gold)" />
-      <circle cx="100" cy="38" r="5" fill="#e5484d" />
-      <circle cx="84" cy="40" r="3.5" fill="#4f9cff" />
-      <circle cx="116" cy="40" r="3.5" fill="#4f9cff" />
-    </g>
+    <>
+      <Part d="M70 50 L72 24 L84 38 L92 12 L100 32 L108 12 L116 38 L128 24 L130 50 Q100 56 70 50 Z" tone="deep" shift={4} />
+      <Part d={ell(100, 42, 5, 6)} tone="red" shift={2} />
+    </>
   ),
   flower: (
-    <g>
-      {petals.map(([x, y], i) => (
-        <circle key={i} cx={60 + x} cy={52 + y} r="7" fill="#fff6d6" />
+    <>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <Part
+          key={a}
+          d={ell(60 + Math.cos((a * Math.PI) / 180) * 9, 52 + Math.sin((a * Math.PI) / 180) * 9, 7, 7)}
+          shift={3}
+        />
       ))}
-      <circle cx="60" cy="52" r="6" fill="url(#gold)" />
-    </g>
+      <Part d={ell(60, 52, 5, 5)} tone="gold" shift={2} />
+    </>
   ),
+}
+
+const views = {
+  backpack: '36 118 128 86',
+  scarf: '46 124 108 78',
+  medal: '74 124 52 66',
+  glasses: '38 68 124 46',
+  shades: '40 72 120 38',
+  bow: '102 32 72 52',
+  hat: '30 -10 140 76',
+  crown: '64 6 72 54',
+  flower: '40 32 40 40',
 }
 
 const fox = (
   <>
-    <path d="M134 172 C176 172 192 130 174 104 C170 134 152 150 130 150 Z" fill="url(#fur)" />
-    <path d="M174 104 C186 116 188 132 180 144 C170 132 168 118 174 104 Z" fill="url(#cream)" />
-    <rect x="78" y="180" width="18" height="28" rx="9" fill="url(#paw)" />
-    <rect x="104" y="180" width="18" height="28" rx="9" fill="url(#paw)" />
-    <ellipse cx="100" cy="160" rx="42" ry="36" fill="url(#fur)" />
-    <ellipse cx="100" cy="166" rx="26" ry="24" fill="url(#cream)" />
-    <path d="M50 74 L58 22 L94 50 Z M150 74 L142 22 L106 50 Z" fill="url(#fur)" />
-    <path d="M61 60 L64 36 L82 50 Z M139 60 L136 36 L118 50 Z" fill="#ff8a9a" />
-    <ellipse cx="100" cy="92" rx="58" ry="50" fill="url(#fur)" />
-    <ellipse cx="78" cy="112" rx="26" ry="20" fill="url(#cream)" />
-    <ellipse cx="122" cy="112" rx="26" ry="20" fill="url(#cream)" />
-    <ellipse cx="78" cy="60" rx="18" ry="8" fill="#fff" opacity="0.35" transform="rotate(-20 78 60)" />
+    <Part d="M134 172 C176 172 192 130 174 104 C170 134 152 150 130 150 Z" />
+    <Part d="M174 104 C186 116 188 132 180 144 C170 132 168 118 174 104 Z" tone="deep" shift={3} />
+    <Part d={box(78, 180, 18, 28, 9)} tone="deep" shift={4} />
+    <Part d={box(104, 180, 18, 28, 9)} tone="deep" shift={4} />
+    <Part d={ell(100, 160, 42, 36)} />
+    <Ink d="M86 140 L91 148 L96 141 L101 149 L106 141 L111 148" w={2.5} />
+    <Part d="M50 74 L58 22 L94 50 Z" />
+    <Part d="M150 74 L142 22 L106 50 Z" />
+    <Part d="M61 60 L64 36 L82 50 Z" tone="deep" shift={3} />
+    <Part d="M139 60 L136 36 L118 50 Z" tone="deep" shift={3} />
+    <Part d={ell(100, 92, 58, 50)} />
+    <Ink d="M44 98 L34 104 L45 108 M156 98 L166 104 L155 108" w={3} />
   </>
 )
 
 const sahur = (
   <>
-    <rect x="84" y="186" width="10" height="24" rx="5" fill="url(#paw)" />
-    <rect x="106" y="186" width="10" height="24" rx="5" fill="url(#paw)" />
-    <path d="M58 132 L34 162" stroke="#8a5a32" strokeWidth="8" strokeLinecap="round" />
-    <rect x="56" y="34" width="88" height="160" rx="22" fill="url(#wood)" />
-    <ellipse cx="100" cy="36" rx="44" ry="12" fill="#ecc28c" />
-    <ellipse cx="100" cy="36" rx="30" ry="7" fill="none" stroke="#c9915a" strokeWidth="2" />
-    <ellipse cx="100" cy="36" rx="14" ry="3" fill="none" stroke="#c9915a" strokeWidth="2" />
-    <path d="M70 150 Q74 170 70 186 M128 60 Q124 72 128 84 M126 150 Q131 166 127 180" stroke="#8a5a32" strokeWidth="3" opacity="0.35" fill="none" strokeLinecap="round" />
-    <path d="M142 132 L166 118" stroke="#8a5a32" strokeWidth="8" strokeLinecap="round" />
-    <path d="M160 152 L170 154 L190 70 Q188 54 174 56 Z" fill="url(#bat)" />
-    <circle cx="166" cy="120" r="7" fill="#b07a45" />
+    <Part d={box(84, 186, 10, 24, 5)} tone="deep" shift={3} />
+    <Part d={box(106, 186, 10, 24, 5)} tone="deep" shift={3} />
+    <Ink d="M58 132 L34 162" w={9} />
+    <Ink d="M58 132 L34 162" w={4} color={tones.paper[1]} />
+    <Part d={box(56, 34, 88, 160, 22)} />
+    <Ink d="M70 150 Q74 170 70 186 M128 60 Q124 72 128 84 M126 150 Q131 166 127 180" w={2.5} />
+    <Part d={ell(100, 36, 44, 12)} shift={3} />
+    <Ink d={`${ell(100, 36, 28, 7)} ${ell(100, 36, 12, 3)}`} w={2} />
+    <Ink d="M142 132 L166 118" w={9} />
+    <Ink d="M142 132 L166 118" w={4} color={tones.paper[1]} />
+    <Part d="M160 152 L170 154 L190 70 Q188 54 174 56 Z" tone="deep" shift={4} />
+    <Part d={ell(166, 120, 7, 7)} shift={3} />
   </>
 )
 
 const dragon = (
   <>
-    <path d="M62 142 L20 110 L30 136 L16 150 L40 156 L62 164 Z M138 142 L180 110 L170 136 L184 150 L160 156 L138 164 Z" fill="url(#wing)" />
-    <path d="M134 176 C180 178 196 140 182 110 L172 124 C176 146 156 158 132 156 Z" fill="url(#scale)" />
-    <path d="M182 110 L194 100 L188 120 Z" fill="#7d5fe0" />
-    <rect x="78" y="180" width="18" height="28" rx="9" fill="url(#claw)" />
-    <rect x="104" y="180" width="18" height="28" rx="9" fill="url(#claw)" />
-    <ellipse cx="100" cy="160" rx="42" ry="36" fill="url(#scale)" />
-    <ellipse cx="100" cy="166" rx="26" ry="24" fill="url(#belly)" />
-    <path d="M80 158 Q100 164 120 158 M78 172 Q100 178 122 172" stroke="#e0b94f" strokeWidth="3" fill="none" />
-    <path d="M70 52 Q58 22 74 12 Q74 34 86 46 Z M130 52 Q142 22 126 12 Q126 34 114 46 Z" fill="url(#horn)" />
-    <ellipse cx="100" cy="92" rx="58" ry="50" fill="url(#scale)" />
-    <path d="M92 44 L100 30 L108 44 Z" fill="#7d5fe0" />
-    <ellipse cx="100" cy="114" rx="34" ry="20" fill="#b9f2a6" />
-    <ellipse cx="78" cy="60" rx="18" ry="8" fill="#fff" opacity="0.35" transform="rotate(-20 78 60)" />
+    <Part d="M62 142 L20 110 L30 136 L16 150 L40 156 L62 164 Z" tone="deep" shift={5} />
+    <Part d="M138 142 L180 110 L170 136 L184 150 L160 156 L138 164 Z" tone="deep" shift={5} />
+    <Part d="M134 176 C180 178 196 140 182 110 L172 124 C176 146 156 158 132 156 Z" />
+    <Part d="M182 110 L196 98 L189 122 Z" tone="deep" shift={3} />
+    <Part d={box(78, 180, 18, 28, 9)} tone="deep" shift={4} />
+    <Part d={box(104, 180, 18, 28, 9)} tone="deep" shift={4} />
+    <Part d={ell(100, 160, 42, 36)} />
+    <Ink d="M80 152 Q100 158 120 152 M78 166 Q100 172 122 166 M82 180 Q100 186 118 180" w={2.5} />
+    <Part d="M70 52 Q58 22 74 10 Q74 34 86 46 Z" tone="deep" shift={3} />
+    <Part d="M130 52 Q142 22 126 10 Q126 34 114 46 Z" tone="deep" shift={3} />
+    <Part d={ell(100, 92, 58, 50)} />
+    <Part d="M92 44 L100 28 L108 44 Z" tone="deep" shift={3} />
+    <Part d={ell(100, 114, 30, 18)} shift={4} />
   </>
 )
 
 const bodies = { fox, sahur, dragon }
 
-function Face({ mood }) {
+const mouths = {
+  happy: 'M92 114 Q100 128 108 114 Z',
+  okay: 'M92 114 Q96 119 100 114 Q104 119 108 114',
+  sad: 'M93 121 Q100 113 107 121',
+  sleep: 'M96 117 L104 117',
+  dead: 'M92 118 L108 118',
+}
+
+function Eye({ x, side, accent }) {
+  return (
+    <g style={{ filter: `drop-shadow(0 0 4px ${accent})` }}>
+      <ellipse cx={x} cy="92" rx="9.5" ry="11.5" fill={accent} />
+      <ellipse cx={x} cy="94" rx="6.5" ry="8" fill={INK} opacity="0.35" />
+      <ellipse cx={x} cy="93" rx="3" ry="6.5" fill={INK} />
+      <circle cx={x + 3} cy="86" r="3" fill="#fff" />
+      <circle cx={x - 3.5} cy="98" r="1.5" fill="#fff" />
+      <Ink d={`M${x - 13} 86 Q${x} 74 ${x + 13} 84 M${x + side * 13} ${side < 0 ? 86 : 84} L${x + side * 19} ${side < 0 ? 81 : 79}`} w={4.5} />
+    </g>
+  )
+}
+
+function Face({ mood, accent }) {
   return (
     <>
       {mood === 'dead' ? (
-        <path d="M70 82 L86 98 M86 82 L70 98 M114 82 L130 98 M130 82 L114 98" stroke="#2b2d4a" strokeWidth="4" strokeLinecap="round" />
+        <Ink d="M70 84 L86 100 M86 84 L70 100 M114 84 L130 100 M130 84 L114 100" w={4} />
       ) : mood === 'sleep' ? (
-        <path d="M68 90 Q78 98 88 90 M112 90 Q122 98 132 90" stroke="#2b2d4a" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <Ink d="M66 92 Q78 100 90 92 M110 92 Q122 100 134 92" w={4} />
       ) : (
         <g className="eyes">
-          <circle cx="78" cy="90" r="10" fill="#2b2d4a" />
-          <circle cx="122" cy="90" r="10" fill="#2b2d4a" />
-          <circle cx="81.5" cy="86" r="3.5" fill="#fff" />
-          <circle cx="125.5" cy="86" r="3.5" fill="#fff" />
-          <circle cx="75" cy="94" r="1.6" fill="#fff" opacity="0.7" />
-          <circle cx="119" cy="94" r="1.6" fill="#fff" opacity="0.7" />
+          <Eye x={78} side={-1} accent={accent} />
+          <Eye x={122} side={1} accent={accent} />
         </g>
       )}
-      <circle cx="60" cy="110" r="8" fill="#ff7a8a" opacity="0.45" />
-      <circle cx="140" cy="110" r="8" fill="#ff7a8a" opacity="0.45" />
-      <ellipse cx="100" cy="106" rx="7" ry="5" fill="#2b2d4a" />
-      <ellipse cx="98" cy="104.5" rx="2.5" ry="1.5" fill="#fff" opacity="0.6" />
+      <Ink d="M56 106 L52 112 M62 106 L58 112 M68 106 L64 112 M132 106 L128 112 M138 106 L134 112 M144 106 L140 112" w={2} color={accent} />
+      <path d="M96.5 106 L103.5 106 L100 110 Z" fill={INK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       <path
         d={mouths[mood]}
-        stroke="#2b2d4a"
-        strokeWidth="4"
-        fill={mood === 'happy' ? '#2b2d4a' : 'none'}
+        fill={mood === 'happy' ? INK : 'none'}
+        stroke={INK}
+        strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -165,78 +231,45 @@ function Face({ mood }) {
   )
 }
 
+export function Gear({ id }) {
+  return (
+    <svg className="gear" viewBox={views[id]}>
+      {behind[id]}
+      {front[id]}
+    </svg>
+  )
+}
+
+export function Poop() {
+  return (
+    <svg className="poop" viewBox="0 0 40 40">
+      <Part d={ell(20, 32, 16, 7)} tone="deep" shift={3} />
+      <Part d={ell(20, 24, 12, 6)} tone="deep" shift={3} />
+      <Part d="M12 18 Q20 2 26 12 Q30 18 20 19 Z" tone="deep" shift={2} />
+      <circle cx="16" cy="24" r="1.8" fill="#f3f6ff" />
+      <circle cx="24" cy="24" r="1.8" fill="#f3f6ff" />
+    </svg>
+  )
+}
+
+export function Grave() {
+  return (
+    <svg className="grave" viewBox="0 0 100 112">
+      <Part d="M18 100 L18 42 Q18 10 50 10 Q82 10 82 42 L82 100 Z" />
+      <Ink d="M50 30 L50 70 M36 44 L64 44" w={5} />
+      <Part d={box(6, 96, 88, 14, 4)} tone="deep" shift={3} />
+    </svg>
+  )
+}
+
 export default function Pet({ kind = 'fox', worn = [], mood = 'okay' }) {
+  const accent = kinds.find((k) => k.id === kind).accent
   return (
     <svg className={`pet ${mood}`} viewBox="0 0 200 220">
-      <defs>
-        <radialGradient id="fur" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#ffc48f" />
-          <stop offset="0.6" stopColor="#ff9a52" />
-          <stop offset="1" stopColor="#e2702a" />
-        </radialGradient>
-        <radialGradient id="cream" cx="0.4" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#fffdf8" />
-          <stop offset="1" stopColor="#f1d9bb" />
-        </radialGradient>
-        <radialGradient id="paw" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#8f6754" />
-          <stop offset="1" stopColor="#4a2f24" />
-        </radialGradient>
-        <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ff7676" />
-          <stop offset="1" stopColor="#d1343a" />
-        </linearGradient>
-        <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#79bcff" />
-          <stop offset="1" stopColor="#2f7fd8" />
-        </linearGradient>
-        <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffe68a" />
-          <stop offset="1" stopColor="#efa21f" />
-        </linearGradient>
-        <linearGradient id="pink" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#ffb3cf" />
-          <stop offset="1" stopColor="#ec5a90" />
-        </linearGradient>
-        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#555a80" />
-          <stop offset="1" stopColor="#1d2036" />
-        </linearGradient>
-        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#8a5a32" />
-          <stop offset="0.4" stopColor="#dca56b" />
-          <stop offset="1" stopColor="#a8723f" />
-        </linearGradient>
-        <linearGradient id="bat" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#f3d3a2" />
-          <stop offset="1" stopColor="#c9915a" />
-        </linearGradient>
-        <radialGradient id="scale" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#a6f290" />
-          <stop offset="0.6" stopColor="#57c75c" />
-          <stop offset="1" stopColor="#2f8f3e" />
-        </radialGradient>
-        <radialGradient id="belly" cx="0.4" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#fff8d2" />
-          <stop offset="1" stopColor="#f3d26e" />
-        </radialGradient>
-        <radialGradient id="claw" cx="0.35" cy="0.3" r="0.8">
-          <stop offset="0" stopColor="#4fae55" />
-          <stop offset="1" stopColor="#1f6a2c" />
-        </radialGradient>
-        <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#c6abff" />
-          <stop offset="1" stopColor="#7d5fe0" />
-        </linearGradient>
-        <linearGradient id="horn" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#fffaf0" />
-          <stop offset="1" stopColor="#e2cba0" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="100" cy="210" rx="52" ry="7" fill="#000" opacity="0.15" />
+      <ellipse cx="100" cy="210" rx="52" ry="7" fill={INK} opacity="0.35" />
       {worn.map((id) => behind[id] && <g key={id}>{behind[id]}</g>)}
       {bodies[kind]}
-      <Face mood={mood} />
+      <Face mood={mood} accent={accent} />
       {worn.map((id) => front[id] && <g key={id}>{front[id]}</g>)}
     </svg>
   )

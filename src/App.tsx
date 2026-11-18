@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Cake, House, PawPrint, Shirt, Star } from 'lucide-react'
 import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
@@ -30,6 +31,7 @@ export default function App() {
   const [tab, setTab] = useState('home')
   const [say, setSay] = useState('')
   const t = strings[data.lang]
+  const accent = kinds.find((k) => k.id === data.kind)?.accent ?? kinds[0].accent
   const { pet } = data
 
   useEffect(() => {
@@ -84,14 +86,14 @@ export default function App() {
   const restart = () => setData({ ...data, kind: null })
 
   const stats = [
-    ['⭐', data.stars, t.stars],
-    ['🎂', age, t.age],
-    ['👕', `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
+    [Star, data.stars, t.stars],
+    [Cake, age, t.age],
+    [Shirt, `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
   ]
 
   if (!data.kind) {
     return (
-      <div className="app">
+      <div className="app" style={{ '--accent': accent }}>
         <main className="screen">
           <Pick t={t} onPick={pick} onLang={toggleLang} />
         </main>
@@ -101,14 +103,14 @@ export default function App() {
 
   if (tab === 'closet') {
     return (
-      <div className="app">
+      <div className="app" style={{ '--accent': accent }}>
         <Wardrobe t={t} kind={data.kind} worn={data.worn} stars={data.stars} onDone={dress} />
       </div>
     )
   }
 
   return (
-    <div className="app">
+    <div className="app" style={{ '--accent': accent }}>
       <main className="screen">
         {tab === 'home' ? (
           <Home
@@ -137,15 +139,15 @@ export default function App() {
       </main>
       <nav className="tabs">
         <button className={tab === 'home' ? 'active' : ''} onClick={() => setTab('home')}>
-          <span>🏠</span>
+          <House size={22} />
           {t.home}
         </button>
         <button onClick={() => setTab('closet')}>
-          <span>👕</span>
+          <Shirt size={22} />
           {t.closet}
         </button>
         <button className={tab === 'me' ? 'active' : ''} onClick={() => setTab('me')}>
-          <span>{kinds.find((k) => k.id === data.kind).icon}</span>
+          <PawPrint size={22} />
           {t.me}
         </button>
       </nav>

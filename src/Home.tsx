@@ -1,37 +1,41 @@
-import Pet from './Pet'
+import { Apple, Backpack, Bath, Gamepad2, Moon, Sparkles, Star, Sun, Zap } from 'lucide-react'
+import Pet, { Grave, Poop } from './Pet'
 import { needs } from './data'
 
+const icons = { hunger: Apple, fun: Gamepad2, energy: Zap, clean: Sparkles }
+
 export default function Home({ t, kind, pet, age, stars, worn, say, onAct, onCloset, onRestart }) {
-  const low = needs.find((n) => pet[n.id] < 25)
+  const low = needs.find((n) => pet[n] < 25)
   const mood = pet.dead ? 'dead' : pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
+  const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low] : ''
+  const bubble = pet.dead ? '' : say || want
+
   function tilt(e) {
     const box = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--turn', `${((e.clientX - box.left) / box.width - 0.5) * 30}deg`)
   }
 
-  const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low.id] : ''
-  const bubble = pet.dead ? '' : say || want
-
   return (
     <>
-      <section className={pet.asleep ? 'house night' : 'house'} onPointerMove={tilt}>
-        <div className="window" />
+      <section className={pet.asleep ? 'stage-bg house night' : 'stage-bg house'} onPointerMove={tilt}>
         <div className="floor" />
-        <div className="rug" />
-        {pet.dead && <span className="grave">🪦</span>}
+        <div className="stage" />
+        {pet.dead && <Grave />}
         <div className={pet.dead ? 'model ghost' : 'model'}>
           <Pet kind={kind} worn={worn} mood={mood} />
         </div>
         {Array.from({ length: pet.poops }, (_, i) => (
-          <span key={i} className="poop" style={{ left: `${[12, 76, 24][i]}%` }}>
-            💩
+          <span key={i} className="poop-spot" style={{ left: `${[10, 76, 22][i]}%` }}>
+            <Poop />
           </span>
         ))}
-        {pet.asleep && <span className="zzz">💤</span>}
+        {pet.asleep && <span className="zzz">Z z z</span>}
         {bubble && <p className="bubble">{bubble}</p>}
-        <span className="stars">⭐ {stars}</span>
-        <button className="round closet-btn" onClick={onCloset} aria-label="Open closet">
-          🎒
+        <span className="pill stars">
+          <Star size={16} /> {stars}
+        </span>
+        <button className="pill round closet-btn" onClick={onCloset} aria-label={t.closet}>
+          <Backpack size={22} />
         </button>
       </section>
 
@@ -48,32 +52,35 @@ export default function Home({ t, kind, pet, age, stars, worn, say, onAct, onClo
         ) : (
           <>
             <div className="card needs">
-              {needs.map((n) => (
-                <div className="need" key={n.id}>
-                  <span>{n.icon}</span>
-                  <small>{t[n.id]}</small>
-                  <div className="bar">
-                    <div className={pet[n.id] < 25 ? 'bar-fill low' : 'bar-fill'} style={{ width: `${pet[n.id]}%` }} />
+              {needs.map((n) => {
+                const Icon = icons[n]
+                return (
+                  <div className="need" key={n}>
+                    <Icon size={18} />
+                    <small>{t[n]}</small>
+                    <div className="bar">
+                      <div className={pet[n] < 25 ? 'bar-fill low' : 'bar-fill'} style={{ width: `${pet[n]}%` }} />
+                    </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
 
             <div className="actions">
               <button className="feed" onClick={() => onAct('feed')} disabled={pet.asleep}>
-                <span>🍎</span>
+                <Apple size={28} />
                 {t.feed}
               </button>
               <button className="play" onClick={() => onAct('play')} disabled={pet.asleep}>
-                <span>🎾</span>
+                <Gamepad2 size={28} />
                 {t.play}
               </button>
               <button className="sleep" onClick={() => onAct('sleep')}>
-                <span>{pet.asleep ? '☀️' : '🌙'}</span>
+                {pet.asleep ? <Sun size={28} /> : <Moon size={28} />}
                 {pet.asleep ? t.wake : t.sleep}
               </button>
               <button className="wash" onClick={() => onAct('wash')} disabled={pet.asleep}>
-                <span>🛁</span>
+                <Bath size={28} />
                 {t.wash}
               </button>
             </div>

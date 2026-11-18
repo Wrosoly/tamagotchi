@@ -1,35 +1,24 @@
-export const items = [
-  { id: 'bow', emoji: '🎀', slot: 'head', cost: 0 },
-  { id: 'glasses', emoji: '👓', slot: 'face', cost: 0 },
-  { id: 'scarf', emoji: '🧣', slot: 'neck', cost: 0 },
-  { id: 'cap', emoji: '🧢', slot: 'head', cost: 3 },
-  { id: 'backpack', emoji: '🎒', slot: 'back', cost: 5 },
-  { id: 'shades', emoji: '🕶️', slot: 'face', cost: 8 },
-  { id: 'flower', emoji: '🌼', slot: 'head', cost: 10 },
-  { id: 'crown', emoji: '👑', slot: 'head', cost: 15 },
-  { id: 'medal', emoji: '🏅', slot: 'neck', cost: 20 },
-]
-
-export const slots = [
-  { id: 'all', icon: '✨' },
-  { id: 'head', icon: '🎩' },
-  { id: 'face', icon: '👀' },
-  { id: 'neck', icon: '🧣' },
-  { id: 'back', icon: '🎒' },
-]
-
 export const kinds = [
-  { id: 'fox', icon: '🦊' },
-  { id: 'sahur', icon: '🪵' },
-  { id: 'dragon', icon: '🐉' },
+  { id: 'fox', accent: '#ff3355' },
+  { id: 'sahur', accent: '#ffd23f' },
+  { id: 'dragon', accent: '#3dff8a' },
 ]
 
-export const needs = [
-  { id: 'hunger', icon: '🍎' },
-  { id: 'fun', icon: '🎾' },
-  { id: 'energy', icon: '⚡' },
-  { id: 'clean', icon: '🫧' },
+export const items = [
+  { id: 'bow', slot: 'head', cost: 0 },
+  { id: 'glasses', slot: 'face', cost: 0 },
+  { id: 'scarf', slot: 'neck', cost: 0 },
+  { id: 'hat', slot: 'head', cost: 3 },
+  { id: 'backpack', slot: 'back', cost: 5 },
+  { id: 'shades', slot: 'face', cost: 8 },
+  { id: 'flower', slot: 'head', cost: 10 },
+  { id: 'crown', slot: 'head', cost: 15 },
+  { id: 'medal', slot: 'neck', cost: 20 },
 ]
+
+export const slots = ['all', 'head', 'face', 'neck', 'back']
+
+export const needs = ['hunger', 'fun', 'energy', 'clean']
 
 const clamp = (n) => Math.max(0, Math.min(100, n))
 

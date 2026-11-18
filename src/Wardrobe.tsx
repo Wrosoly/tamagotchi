@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import Pet from './Pet'
+import { Check, Lock, Star, X } from 'lucide-react'
+import Pet, { Gear } from './Pet'
 import { items, slots } from './data'
 
 export default function Wardrobe({ t, kind, worn, stars, onDone }) {
@@ -23,15 +24,16 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
 
   return (
     <div className="wardrobe">
-      <section className="room">
-        <button className="round close" onClick={() => onDone(worn)} aria-label="Close">
-          ✕
+      <section className="stage-bg room">
+        <button className="pill round close" onClick={() => onDone(worn)} aria-label="Close">
+          <X size={22} />
         </button>
         <h2>{t.closet}</h2>
-        <span className="stars">⭐ {stars}</span>
-        <div className="window" />
+        <span className="pill stars">
+          <Star size={16} /> {stars}
+        </span>
         <div className="floor" />
-        <div className="rug" />
+        <div className="stage" />
         <div className="model">
           <Pet kind={kind} worn={picked} mood="happy" />
         </div>
@@ -39,8 +41,8 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
 
       <nav className="slots">
         {slots.map((s) => (
-          <button key={s.id} className={s.id === slot ? 'active' : ''} onClick={() => setSlot(s.id)} aria-label={s.id}>
-            {s.icon}
+          <button key={s} className={s === slot ? 'active' : ''} onClick={() => setSlot(s)}>
+            {t.slotNames[s]}
           </button>
         ))}
       </nav>
@@ -57,8 +59,21 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
                 className={`item${on ? ' on' : ''}${locked ? ' locked' : ''}`}
                 onClick={() => pick(item)}
               >
-                <span className="item-emoji">{item.emoji}</span>
-                <small>{locked ? `🔒 ⭐ ${item.cost}` : t[item.id]}</small>
+                {on && (
+                  <span className="badge">
+                    <Check size={14} strokeWidth={3} />
+                  </span>
+                )}
+                <Gear id={item.id} />
+                <small>
+                  {locked ? (
+                    <>
+                      <Lock size={12} /> <Star size={12} /> {item.cost}
+                    </>
+                  ) : (
+                    t[item.id]
+                  )}
+                </small>
               </button>
             )
           })}

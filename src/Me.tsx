@@ -1,31 +1,34 @@
+import { Languages, RefreshCw } from 'lucide-react'
 import Pet from './Pet'
 
 export default function Me({ t, kind, dead, stats, worn, onLang, onChange }) {
   return (
     <div className="me">
-      <section className="profile">
+      <section className="stage-bg profile">
         <div className="profile-pet">
           <Pet kind={kind} worn={worn} mood={dead ? 'dead' : 'happy'} />
         </div>
         <h2>{t.names[kind]}</h2>
-        <button className="lang" onClick={onLang}>
-          🌐 {t.otherLang}
-        </button>
       </section>
 
       <div className="stats">
-        {stats.map(([icon, value, label]) => (
+        {stats.map(([Icon, value, label]) => (
           <div className="card stat" key={label}>
-            <span>{icon}</span>
+            <Icon size={24} />
             <strong>{value}</strong>
             <small>{label}</small>
           </div>
         ))}
       </div>
 
-      <button className="lang change" onClick={onChange}>
-        🔄 {t.change}
-      </button>
+      <div className="row">
+        <button className="pill" onClick={onLang}>
+          <Languages size={16} /> {t.otherLang}
+        </button>
+        <button className="pill" onClick={onChange}>
+          <RefreshCw size={16} /> {t.change}
+        </button>
+      </div>
     </div>
   )
 }

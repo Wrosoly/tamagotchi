@@ -6,6 +6,7 @@ A virtual pet in the spirit of a Tamagotchi, in English and Chinese. Pick a pet,
 
 - Three pets to choose from: Pip the fox, Tung Tung Tung Sahur and Ember the dragon
 - Food, fun, energy and cleanliness drop over time, even while the app is closed
+- Hand-drawn ink style with glowing eyes and neon colors, a different accent color for each pet
 - Feed, play, sleep and wash buttons, with lights off while the pet sleeps
 - Poops appear every few minutes and make the pet dirty faster until you wash it
 - If food stays empty for 30 minutes the pet dies, and you can choose a new one

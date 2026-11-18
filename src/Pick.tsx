@@ -1,3 +1,4 @@
+import { Languages } from 'lucide-react'
 import Pet from './Pet'
 import { kinds } from './data'
 
@@ -6,8 +7,8 @@ export default function Pick({ t, onPick, onLang }) {
     <div className="pick">
       <h1>{t.choose}</h1>
       {kinds.map((k) => (
-        <button key={k.id} className="card choice" onClick={() => onPick(k.id)}>
-          <span className="choice-pet">
+        <button key={k.id} className="choice" style={{ '--accent': k.accent }} onClick={() => onPick(k.id)}>
+          <span className="stage-bg choice-pet">
             <Pet kind={k.id} mood="happy" />
           </span>
           <span className="choice-text">
@@ -16,8 +17,8 @@ export default function Pick({ t, onPick, onLang }) {
           </span>
         </button>
       ))}
-      <button className="lang" onClick={onLang}>
-        🌐 {t.otherLang}
+      <button className="pill" onClick={onLang}>
+        <Languages size={16} /> {t.otherLang}
       </button>
     </div>
   )
