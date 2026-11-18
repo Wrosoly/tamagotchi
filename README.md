@@ -10,6 +10,7 @@ A virtual pet in the spirit of a Tamagotchi, in English and Chinese. Pick a pet,
 - Feed, play, sleep and wash buttons, with lights off while the pet sleeps
 - Poops appear every few minutes and make the pet dirty faster until you wash it
 - If food stays empty for 30 minutes the pet dies, and you can choose a new one
+- Tap your pet for a cuddle. Tung Tung Tung Sahur only loves you back when it is fed and happy
 - Stars for taking care of the pet unlock outfits in the closet
 - English and Chinese, switched from the Me tab
 - Everything is saved in the browser

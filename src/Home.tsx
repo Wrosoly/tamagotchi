@@ -1,14 +1,15 @@
-import { Apple, Backpack, Bath, Gamepad2, Moon, Sparkles, Star, Sun, Zap } from 'lucide-react'
+import { Apple, Backpack, Bath, Gamepad2, Heart, Moon, Sparkles, Star, Sun, Zap } from 'lucide-react'
 import Pet, { Grave, Poop } from './Pet'
-import { needs } from './data'
+import { lovesYou, needs } from './data'
 
 const icons = { hunger: Apple, fun: Gamepad2, energy: Zap, clean: Sparkles }
 
-export default function Home({ t, kind, pet, age, stars, worn, say, onAct, onCloset, onRestart }) {
+export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAct, onPet, onCloset, onRestart }) {
   const low = needs.find((n) => pet[n] < 25)
   const mood = pet.dead ? 'dead' : pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
   const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low] : ''
   const bubble = pet.dead ? '' : say || want
+  const smitten = kind === 'sahur' && !pet.dead && !pet.asleep && lovesYou(kind, pet)
 
   function tilt(e) {
     const box = e.currentTarget.getBoundingClientRect()
@@ -21,9 +22,21 @@ export default function Home({ t, kind, pet, age, stars, worn, say, onAct, onClo
         <div className="floor" />
         <div className="stage" />
         {pet.dead && <Grave />}
-        <div className={pet.dead ? 'model ghost' : 'model'}>
-          <Pet kind={kind} worn={worn} mood={mood} />
-        </div>
+        <button
+          className={pet.dead ? 'model ghost' : 'model'}
+          onClick={onPet}
+          disabled={pet.dead || pet.asleep}
+          aria-label={t.names[kind]}
+        >
+          <Pet kind={kind} worn={worn} mood={mood} smitten={smitten} />
+        </button>
+        {hearts > 0 && (
+          <div className="hearts" key={hearts}>
+            <Heart />
+            <Heart />
+            <Heart />
+          </div>
+        )}
         {Array.from({ length: pet.poops }, (_, i) => (
           <span key={i} className="poop-spot" style={{ left: `${[10, 76, 22][i]}%` }}>
             <Poop />

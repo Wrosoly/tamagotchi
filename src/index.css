@@ -134,6 +134,10 @@ h3 {
   transition: transform 0.3s;
 }
 
+.model:disabled {
+  cursor: default;
+}
+
 .pet {
   display: block;
   width: 100%;
@@ -175,6 +179,54 @@ h3 {
   from {
     opacity: 0;
     scale: 0.6;
+  }
+}
+
+.hearts {
+  position: absolute;
+  left: 50%;
+  bottom: 180px;
+  z-index: 4;
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.hearts svg {
+  position: absolute;
+  color: var(--red);
+  fill: var(--red);
+  filter: drop-shadow(0 0 6px var(--red));
+  animation: rise 1.6s ease-out forwards;
+}
+
+.hearts svg:nth-child(1) {
+  left: -50px;
+}
+
+.hearts svg:nth-child(2) {
+  left: -12px;
+  animation-delay: 0.15s;
+}
+
+.hearts svg:nth-child(3) {
+  left: 30px;
+  animation-delay: 0.3s;
+}
+
+@keyframes rise {
+  0% {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.5;
+  }
+  20% {
+    opacity: 1;
+    scale: 1.2;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -70px;
+    scale: 0.9;
   }
 }
 

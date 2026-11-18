@@ -40,6 +40,8 @@ export function newPet(now = Date.now()) {
 
 export const starveTime = 30 * 60000
 
+export const lovesYou = (kind, pet) => kind !== 'sahur' || (pet.hunger >= 60 && pet.fun >= 60)
+
 export function live(pet, now) {
   if (pet.dead) return pet
   const minutes = (now - pet.last) / 60000

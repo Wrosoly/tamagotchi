@@ -191,6 +191,21 @@ const mouths = {
   dead: 'M92 118 L108 118',
 }
 
+function HeartEye({ x }) {
+  return (
+    <g style={{ filter: 'drop-shadow(0 0 4px #ff3355)' }}>
+      <path
+        d={`M${x} 102 L${x - 11} 90 Q${x - 15} 80 ${x - 7} 79 Q${x - 2} 79 ${x} 85 Q${x + 2} 79 ${x + 7} 79 Q${x + 15} 80 ${x + 11} 90 Z`}
+        fill="#ff3355"
+        stroke={INK}
+        strokeWidth="3"
+        strokeLinejoin="round"
+      />
+      <circle cx={x - 5} cy="85" r="2.5" fill="#fff" />
+    </g>
+  )
+}
+
 function Eye({ x, side, accent }) {
   return (
     <g style={{ filter: `drop-shadow(0 0 4px ${accent})` }}>
@@ -204,13 +219,18 @@ function Eye({ x, side, accent }) {
   )
 }
 
-function Face({ mood, accent }) {
+function Face({ mood, accent, smitten }) {
   return (
     <>
       {mood === 'dead' ? (
         <Ink d="M70 84 L86 100 M86 84 L70 100 M114 84 L130 100 M130 84 L114 100" w={4} />
       ) : mood === 'sleep' ? (
         <Ink d="M66 92 Q78 100 90 92 M110 92 Q122 100 134 92" w={4} />
+      ) : smitten ? (
+        <g className="eyes">
+          <HeartEye x={78} />
+          <HeartEye x={122} />
+        </g>
       ) : (
         <g className="eyes">
           <Eye x={78} side={-1} accent={accent} />
@@ -262,14 +282,14 @@ export function Grave() {
   )
 }
 
-export default function Pet({ kind = 'fox', worn = [], mood = 'okay' }) {
+export default function Pet({ kind = 'fox', worn = [], mood = 'okay', smitten = false }) {
   const accent = kinds.find((k) => k.id === kind).accent
   return (
     <svg className={`pet ${mood}`} viewBox="0 0 200 220">
       <ellipse cx="100" cy="210" rx="52" ry="7" fill={INK} opacity="0.35" />
       {worn.map((id) => behind[id] && <g key={id}>{behind[id]}</g>)}
       {bodies[kind]}
-      <Face mood={mood} accent={accent} />
+      <Face mood={mood} accent={accent} smitten={smitten} />
       {worn.map((id) => front[id] && <g key={id}>{front[id]}</g>)}
     </svg>
   )

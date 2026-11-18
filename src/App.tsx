@@ -4,7 +4,7 @@ import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
 import Pick from './Pick'
-import { items, kinds, live, newPet } from './data'
+import { items, kinds, live, lovesYou, newPet } from './data'
 import { strings } from './strings'
 
 const defaults = {
@@ -30,6 +30,7 @@ export default function App() {
   const [data, setData] = useState(load)
   const [tab, setTab] = useState('home')
   const [say, setSay] = useState('')
+  const [hearts, setHearts] = useState(0)
   const t = strings[data.lang]
   const accent = kinds.find((k) => k.id === data.kind)?.accent ?? kinds[0].accent
   const { pet } = data
@@ -66,6 +67,15 @@ export default function App() {
       if (pet.energy < 15) setSay(t.tired)
       else care({ fun: Math.min(100, pet.fun + 20), energy: pet.energy - 10 }, pet.fun < 90, random(t.played))
     } else if (kind === 'wash') care({ clean: 100, poops: 0 }, pet.clean < 90 || pet.poops > 0, t.washed)
+  }
+
+  function cuddle() {
+    if (!lovesYou(data.kind, pet)) {
+      setSay(pet.hunger < 60 ? t.feedFirst : t.playFirst)
+      return
+    }
+    setHearts(hearts + 1)
+    setSay(random(t.love[data.kind]))
   }
 
   function dress(picked) {
@@ -121,7 +131,9 @@ export default function App() {
             stars={data.stars}
             worn={data.worn}
             say={say}
+            hearts={hearts}
             onAct={act}
+            onPet={cuddle}
             onCloset={() => setTab('closet')}
             onRestart={restart}
           />
