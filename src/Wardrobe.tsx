@@ -39,51 +39,53 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
         </div>
       </section>
 
-      <nav className="slots">
-        {slots.map((s) => (
-          <button key={s} className={s === slot ? 'active' : ''} onClick={() => setSlot(s)}>
-            {t.slotNames[s]}
-          </button>
-        ))}
-      </nav>
+      <div className="wardrobe-side">
+        <nav className="slots">
+          {slots.map((s) => (
+            <button key={s} className={s === slot ? 'active' : ''} onClick={() => setSlot(s)}>
+              {t.slotNames[s]}
+            </button>
+          ))}
+        </nav>
 
-      <div className="items">
-        {items
-          .filter((i) => slot === 'all' || i.slot === slot)
-          .map((item) => {
-            const locked = item.cost > stars
-            const on = picked.includes(item.id)
-            return (
-              <button
-                key={item.id}
-                className={`item${on ? ' on' : ''}${locked ? ' locked' : ''}`}
-                onClick={() => pick(item)}
-              >
-                {on && (
-                  <span className="badge">
-                    <Check size={14} strokeWidth={3} />
-                  </span>
-                )}
-                <Gear id={item.id} />
-                <small>
-                  {locked ? (
-                    <>
-                      <Lock size={12} /> <Star size={12} /> {item.cost}
-                    </>
-                  ) : (
-                    t[item.id]
+        <div className="items">
+          {items
+            .filter((i) => slot === 'all' || i.slot === slot)
+            .map((item) => {
+              const locked = item.cost > stars
+              const on = picked.includes(item.id)
+              return (
+                <button
+                  key={item.id}
+                  className={`item${on ? ' on' : ''}${locked ? ' locked' : ''}`}
+                  onClick={() => pick(item)}
+                >
+                  {on && (
+                    <span className="badge">
+                      <Check size={14} strokeWidth={3} />
+                    </span>
                   )}
-                </small>
-              </button>
-            )
-          })}
-      </div>
+                  <Gear id={item.id} />
+                  <small>
+                    {locked ? (
+                      <>
+                        <Lock size={12} /> <Star size={12} /> {item.cost}
+                      </>
+                    ) : (
+                      t[item.id]
+                    )}
+                  </small>
+                </button>
+              )
+            })}
+        </div>
 
-      <div className="wardrobe-foot">
-        {tip && <p className="tip">{tip}</p>}
-        <button className="done-btn" onClick={() => onDone(picked)}>
-          {t.done}
-        </button>
+        <div className="wardrobe-foot">
+          {tip && <p className="tip">{tip}</p>}
+          <button className="done-btn" onClick={() => onDone(picked)}>
+            {t.done}
+          </button>
+        </div>
       </div>
     </div>
   )

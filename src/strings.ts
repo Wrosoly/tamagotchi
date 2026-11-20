@@ -1,5 +1,6 @@
 export const strings = {
   en: {
+    appName: 'Sprout Pal',
     home: 'Home',
     closet: 'Closet',
     me: 'Me',
@@ -62,6 +63,7 @@ export const strings = {
     },
   },
   zh: {
+    appName: '小芽伙伴',
     home: '家',
     closet: '衣橱',
     me: '我的',

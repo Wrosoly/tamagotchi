@@ -111,18 +111,27 @@ export default function App() {
     )
   }
 
-  if (tab === 'closet') {
-    return (
-      <div className="app" style={{ '--accent': accent }}>
-        <Wardrobe t={t} kind={data.kind} worn={data.worn} stars={data.stars} onDone={dress} />
-      </div>
-    )
-  }
+  const tabs = [
+    ['home', House, t.home],
+    ['closet', Shirt, t.closet],
+    ['me', PawPrint, t.me],
+  ]
 
   return (
     <div className="app" style={{ '--accent': accent }}>
+      <header className="topbar">
+        <span className="brand">{t.appName}</span>
+        <nav className="tabs">
+          {tabs.map(([id, Icon, label]) => (
+            <button key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
+              <Icon size={22} />
+              {label}
+            </button>
+          ))}
+        </nav>
+      </header>
       <main className="screen">
-        {tab === 'home' ? (
+        {tab === 'home' && (
           <Home
             t={t}
             kind={data.kind}
@@ -137,7 +146,9 @@ export default function App() {
             onCloset={() => setTab('closet')}
             onRestart={restart}
           />
-        ) : (
+        )}
+        {tab === 'closet' && <Wardrobe t={t} kind={data.kind} worn={data.worn} stars={data.stars} onDone={dress} />}
+        {tab === 'me' && (
           <Me
             t={t}
             kind={data.kind}
@@ -149,20 +160,6 @@ export default function App() {
           />
         )}
       </main>
-      <nav className="tabs">
-        <button className={tab === 'home' ? 'active' : ''} onClick={() => setTab('home')}>
-          <House size={22} />
-          {t.home}
-        </button>
-        <button onClick={() => setTab('closet')}>
-          <Shirt size={22} />
-          {t.closet}
-        </button>
-        <button className={tab === 'me' ? 'active' : ''} onClick={() => setTab('me')}>
-          <PawPrint size={22} />
-          {t.me}
-        </button>
-      </nav>
     </div>
   )
 }

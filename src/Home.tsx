@@ -17,7 +17,7 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
   }
 
   return (
-    <>
+    <div className="home">
       <section className={pet.asleep ? 'stage-bg house night' : 'stage-bg house'} onPointerMove={tilt}>
         <div className="floor" />
         <div className="stage" />
@@ -64,6 +64,12 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
           </div>
         ) : (
           <>
+            <div className="card intro">
+              <h2>{t.names[kind]}</h2>
+              <small>
+                {t.age} {age}
+              </small>
+            </div>
             <div className="card needs">
               {needs.map((n) => {
                 const Icon = icons[n]
@@ -100,6 +106,6 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
           </>
         )}
       </section>
-    </>
+    </div>
   )
 }

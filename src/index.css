@@ -48,28 +48,27 @@ h3 {
 }
 
 .app {
-  max-width: 430px;
   height: 100dvh;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
   background: var(--night);
   overflow: hidden;
 }
 
-@media (min-width: 600px) {
-  .app {
-    height: min(880px, calc(100dvh - 48px));
-    margin-top: 24px;
-    border: 2px solid var(--line);
-    border-radius: 36px;
-    box-shadow: 0 0 0 8px #05060f, 0 0 60px rgba(53, 224, 255, 0.12);
-  }
-}
-
 .screen {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+}
+
+.topbar {
+  order: 1;
+  border-top: 1px solid var(--line);
+  background: #0e1130;
+}
+
+.brand {
+  display: none;
 }
 
 .stage-bg {
@@ -373,6 +372,24 @@ h3 {
   background: var(--panel);
 }
 
+.intro {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.intro h2 {
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.intro small {
+  color: var(--muted);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
 .needs {
   display: grid;
   gap: 12px;
@@ -509,8 +526,6 @@ h3 {
   display: flex;
   justify-content: space-around;
   padding: 10px 8px 14px;
-  border-top: 1px solid var(--line);
-  background: #0e1130;
 }
 
 .tabs button {
@@ -539,6 +554,13 @@ h3 {
 
 .wardrobe {
   height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wardrobe-side {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -761,6 +783,11 @@ h3 {
   justify-self: center;
 }
 
+.choices {
+  display: grid;
+  gap: 14px;
+}
+
 .choice {
   display: flex;
   align-items: center;
@@ -775,6 +802,18 @@ h3 {
 
 .choice:active {
   translate: 0 2px;
+}
+
+@media (hover: hover) {
+  .actions button:hover:not(:disabled),
+  .choice:hover,
+  .item:hover {
+    filter: brightness(1.15);
+  }
+
+  .tabs button:hover {
+    color: var(--text);
+  }
 }
 
 .choice-pet {
@@ -800,6 +839,212 @@ h3 {
 .choice-text small {
   color: var(--muted);
   font-size: 14px;
+}
+
+@media (min-width: 900px) {
+  .topbar {
+    order: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 0 32px;
+    border-top: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .brand {
+    display: block;
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-shadow: 0 0 12px var(--accent);
+  }
+
+  .tabs {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .tabs button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    padding: 20px 16px 18px;
+    border-bottom: 2px solid transparent;
+    font-size: 14px;
+  }
+
+  .tabs .active {
+    border-bottom-color: var(--accent);
+  }
+
+  .home,
+  .wardrobe {
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr minmax(360px, 440px);
+  }
+
+  .house,
+  .room {
+    height: 100%;
+  }
+
+  .home .sheet {
+    margin: 0;
+    padding: 32px;
+    align-content: start;
+    gap: 20px;
+    overflow-y: auto;
+    border-top: none;
+    border-left: 2px solid var(--accent);
+    border-radius: 0;
+    box-shadow: -6px 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .actions {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .actions button {
+    padding: 22px 8px 18px;
+    font-size: 15px;
+  }
+
+  .gone {
+    padding: 28px;
+  }
+
+  .wardrobe-side {
+    border-left: 2px solid var(--accent);
+    box-shadow: -6px 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+  }
+
+  .model {
+    bottom: 130px;
+    width: min(300px, 26vw);
+  }
+
+  .stage {
+    bottom: 112px;
+    width: min(400px, 34vw);
+    height: 76px;
+  }
+
+  .floor {
+    height: 420px;
+    transform: perspective(700px) rotateX(62deg);
+  }
+
+  .bubble {
+    bottom: calc(130px + min(300px, 26vw) * 1.12);
+    padding: 12px 20px;
+    font-size: 18px;
+  }
+
+  .hearts {
+    bottom: calc(110px + min(300px, 26vw));
+    scale: 1.6;
+  }
+
+  .zzz {
+    bottom: calc(110px + min(300px, 26vw));
+    font-size: 34px;
+  }
+
+  .poop-spot {
+    bottom: 112px;
+    width: 60px;
+  }
+
+  .grave {
+    bottom: 116px;
+    width: 160px;
+  }
+
+  .model.ghost {
+    bottom: 300px;
+    width: min(200px, 18vw);
+  }
+
+  .stars {
+    top: 24px;
+    left: 24px;
+  }
+
+  .closet-btn {
+    top: 20px;
+    right: 24px;
+  }
+
+  .room .stars {
+    right: 24px;
+  }
+
+  .close {
+    top: 20px;
+    left: 24px;
+  }
+
+  .room h2 {
+    top: 28px;
+    font-size: 28px;
+  }
+
+  .items {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 20px;
+  }
+
+  .me {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    gap: 20px;
+  }
+
+  .profile-pet {
+    width: 200px;
+  }
+
+  .pick {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 32px;
+    gap: 28px;
+  }
+
+  .pick h1 {
+    font-size: 36px;
+  }
+
+  .choices {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .choice {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .choice-pet {
+    width: 100%;
+    padding: 28px 40px 20px;
+  }
+
+  .choice-text {
+    padding: 0 6px 6px;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
