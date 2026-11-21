@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Cake, House, PawPrint, Shirt, Star } from 'lucide-react'
+import Glyph from './Glyph'
 import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
@@ -96,9 +96,9 @@ export default function App() {
   const restart = () => setData({ ...data, kind: null })
 
   const stats = [
-    [Star, data.stars, t.stars],
-    [Cake, age, t.age],
-    [Shirt, `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
+    ['star', data.stars, t.stars],
+    ['age', age, t.age],
+    ['closet', `${items.filter((i) => i.cost <= data.stars).length}/${items.length}`, t.outfits],
   ]
 
   if (!data.kind) {
@@ -112,9 +112,9 @@ export default function App() {
   }
 
   const tabs = [
-    ['home', House, t.home],
-    ['closet', Shirt, t.closet],
-    ['me', PawPrint, t.me],
+    ['home', 'home', t.home],
+    ['closet', 'closet', t.closet],
+    ['me', 'paw', t.me],
   ]
 
   return (
@@ -122,9 +122,9 @@ export default function App() {
       <header className="topbar">
         <span className="brand">{t.appName}</span>
         <nav className="tabs">
-          {tabs.map(([id, Icon, label]) => (
+          {tabs.map(([id, icon, label]) => (
             <button key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
-              <Icon size={22} />
+              <Glyph name={icon} size={20} />
               {label}
             </button>
           ))}

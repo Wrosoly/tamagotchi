@@ -1,15 +1,16 @@
 :root {
   --ink: #151833;
-  --night: #0b0d22;
-  --panel: #141838;
-  --line: #2a3170;
-  --text: #eef1ff;
-  --muted: #8d94c7;
-  --red: #ff3355;
-  --yellow: #ffd23f;
-  --cyan: #35e0ff;
-  --pink: #ff4fd8;
-  --green: #3dff8a;
+  --night: #130f1d;
+  --panel: #1d1729;
+  --line: #3a2f4d;
+  --gold: #d9a84e;
+  --text: #f3ece4;
+  --muted: #a99bb8;
+  --red: #e8475f;
+  --yellow: #f2c14e;
+  --cyan: #52c7de;
+  --pink: #c86bd6;
+  --green: #62cf8f;
   --accent: var(--red);
   --display: 'Chakra Petch', 'Noto Serif SC', serif;
   --body: 'Noto Sans SC', 'PingFang SC', sans-serif;
@@ -23,7 +24,7 @@
 body {
   margin: 0;
   font-family: var(--body);
-  background: radial-gradient(circle at 50% 0, #1d2258, #05060f 70%);
+  background: var(--night);
   color: var(--text);
   min-height: 100vh;
 }
@@ -64,7 +65,7 @@ h3 {
 .topbar {
   order: 1;
   border-top: 1px solid var(--line);
-  background: #0e1130;
+  background: #17121f;
 }
 
 .brand {
@@ -78,7 +79,7 @@ h3 {
   background: radial-gradient(circle at 72% 18%, transparent 0 40px, rgba(255, 255, 255, 0.5) 41px 42px, transparent 43px 80px,
       rgba(255, 255, 255, 0.35) 81px 82px, transparent 83px 128px, rgba(255, 255, 255, 0.2) 129px 130px, transparent 131px),
     repeating-linear-gradient(100deg, transparent 0 14px, rgba(255, 255, 255, 0.04) 14px 16px),
-    linear-gradient(160deg, #ff4466, #b3123a 55%, #4a0a2c);
+    linear-gradient(160deg, #cf3a55, #82172f 55%, #2e0a1c);
 }
 
 .house {
@@ -90,7 +91,7 @@ h3 {
   background: radial-gradient(circle at 72% 18%, transparent 0 40px, rgba(255, 255, 255, 0.3) 41px 42px, transparent 43px 80px,
       rgba(255, 255, 255, 0.2) 81px 82px, transparent 83px 128px, rgba(255, 255, 255, 0.12) 129px 130px, transparent 131px),
     repeating-linear-gradient(100deg, transparent 0 14px, rgba(255, 255, 255, 0.03) 14px 16px),
-    linear-gradient(160deg, #3446b8, #161c55 55%, #080a20);
+    linear-gradient(160deg, #303f8f, #171c4a 55%, #0a0b1c);
 }
 
 .floor {
@@ -99,9 +100,9 @@ h3 {
   right: -60%;
   bottom: -10px;
   height: 160px;
-  border-top: 2px solid rgba(255, 255, 255, 0.8);
-  background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 255, 255, 0.28) 46px 48px),
-    repeating-linear-gradient(0deg, transparent 0 30px, rgba(255, 255, 255, 0.28) 30px 32px), #12153a;
+  border-top: 2px solid rgba(255, 255, 255, 0.45);
+  background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 255, 255, 0.14) 46px 48px),
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(255, 255, 255, 0.14) 30px 32px), #1c1428;
   transform: perspective(260px) rotateX(60deg);
   transform-origin: bottom;
 }
@@ -116,7 +117,7 @@ h3 {
   border: 2px solid var(--accent);
   border-radius: 50%;
   background: radial-gradient(rgba(255, 255, 255, 0.18), transparent 70%);
-  box-shadow: 0 0 18px var(--accent), inset 0 0 18px var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent);
 }
 
 .model {
@@ -192,9 +193,10 @@ h3 {
 
 .hearts svg {
   position: absolute;
+  width: 28px;
+  height: 28px;
   color: var(--red);
-  fill: var(--red);
-  filter: drop-shadow(0 0 6px var(--red));
+  filter: drop-shadow(0 2px 0 var(--ink));
   animation: rise 1.6s ease-out forwards;
 }
 
@@ -270,8 +272,8 @@ h3 {
   font-family: var(--display);
   font-size: 24px;
   font-weight: 700;
-  color: var(--cyan);
-  text-shadow: 0 0 8px var(--cyan);
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--ink);
   animation: float 2s ease-in-out infinite;
 }
 
@@ -320,9 +322,9 @@ h3 {
   justify-content: center;
   gap: 6px;
   padding: 8px 14px;
-  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  border: 1.5px solid color-mix(in srgb, var(--gold) 70%, transparent);
   border-radius: 6px;
-  background: rgba(11, 13, 34, 0.7);
+  background: rgba(19, 15, 29, 0.75);
   font-family: var(--display);
   font-weight: 700;
   backdrop-filter: blur(4px);
@@ -336,8 +338,7 @@ h3 {
 }
 
 .stars svg {
-  color: var(--yellow);
-  fill: var(--yellow);
+  color: var(--gold);
 }
 
 .round {
@@ -359,10 +360,9 @@ h3 {
   padding: 16px 16px 24px;
   display: grid;
   gap: 14px;
-  border-top: 2px solid var(--accent);
+  border-top: 2px solid var(--gold);
   border-radius: 20px 20px 0 0;
   background: var(--night);
-  box-shadow: 0 -6px 24px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .card {
@@ -400,7 +400,25 @@ h3 {
   grid-template-columns: 20px 64px 1fr;
   align-items: center;
   gap: 8px;
-  color: var(--accent);
+  color: var(--c);
+}
+
+.feed {
+  --c: var(--yellow);
+}
+
+.play {
+  --c: var(--cyan);
+}
+
+.energy,
+.sleep {
+  --c: var(--pink);
+}
+
+.clean,
+.wash {
+  --c: var(--green);
 }
 
 .need small {
@@ -422,14 +440,12 @@ h3 {
 
 .bar-fill {
   height: 100%;
-  background: var(--accent);
-  box-shadow: 0 0 10px var(--accent);
+  background: var(--c);
   transition: width 0.5s;
 }
 
 .bar-fill.low {
   background: var(--red);
-  box-shadow: 0 0 10px var(--red);
   animation: pulse 1s ease-in-out infinite;
 }
 
@@ -443,51 +459,50 @@ h3 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
+  padding: 8px 0 4px;
 }
 
-.actions button {
+.token {
   display: grid;
   justify-items: center;
-  gap: 6px;
-  padding: 14px 4px 12px;
-  border: 1.5px solid var(--c);
-  border-radius: 8px;
-  background: var(--panel);
+  gap: 14px;
+  padding: 10px 0 4px;
+  border: none;
+  background: none;
   font-family: var(--display);
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 40%, transparent),
-    inset 0 0 18px color-mix(in srgb, var(--c) 15%, transparent);
 }
 
-.actions svg {
+.diamond {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  rotate: 45deg;
+  border: 2px solid var(--c);
+  background: radial-gradient(circle, transparent 30%, var(--panel) 75%),
+    repeating-conic-gradient(color-mix(in srgb, var(--c) 30%, var(--panel)) 0 9deg, var(--panel) 9deg 18deg);
+  box-shadow: 0 0 0 3px var(--night), 0 0 0 4px color-mix(in srgb, var(--gold) 55%, transparent),
+    0 6px 14px rgba(0, 0, 0, 0.45);
+  transition: scale 0.15s;
+}
+
+.diamond .glyph {
+  width: 64%;
+  height: 64%;
+  rotate: -45deg;
   color: var(--c);
-  filter: drop-shadow(0 0 6px var(--c));
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.6));
 }
 
-.actions .feed {
-  --c: var(--yellow);
+.token:active:not(:disabled) .diamond {
+  scale: 0.92;
 }
 
-.actions .play {
-  --c: var(--cyan);
-}
-
-.actions .sleep {
-  --c: var(--pink);
-}
-
-.actions .wash {
-  --c: var(--green);
-}
-
-.actions button:active:not(:disabled) {
-  background: color-mix(in srgb, var(--c) 22%, var(--panel));
-}
-
-.actions button:disabled {
+.token:disabled {
   opacity: 0.35;
   cursor: default;
 }
@@ -508,14 +523,14 @@ h3 {
   padding: 16px;
   border: none;
   border-radius: 8px;
-  background: var(--accent);
+  background: var(--gold);
   color: var(--ink);
   font-family: var(--display);
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 60%, transparent);
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
 }
 
 .done-btn:active {
@@ -544,12 +559,7 @@ h3 {
 }
 
 .tabs .active {
-  color: var(--accent);
-  text-shadow: 0 0 8px var(--accent);
-}
-
-.tabs .active svg {
-  filter: drop-shadow(0 0 6px var(--accent));
+  color: var(--gold);
 }
 
 .wardrobe {
@@ -599,7 +609,7 @@ h3 {
   gap: 4px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--line);
-  background: #0e1130;
+  background: #17121f;
 }
 
 .slots button {
@@ -615,9 +625,8 @@ h3 {
 }
 
 .slots .active {
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 40%, transparent);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .items {
@@ -659,8 +668,8 @@ h3 {
 }
 
 .item.on {
-  border: 2px solid var(--accent);
-  box-shadow: 0 0 16px var(--accent);
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .item.locked .gear {
@@ -676,7 +685,7 @@ h3 {
   display: grid;
   place-items: center;
   border-radius: 4px;
-  background: var(--accent);
+  background: var(--gold);
   color: var(--ink);
 }
 
@@ -692,7 +701,7 @@ h3 {
   margin: 0;
   padding: 8px 14px;
   translate: -50% 0;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--gold);
   border-radius: 6px;
   background: var(--night);
   font-family: var(--display);
@@ -712,9 +721,8 @@ h3 {
   justify-items: center;
   gap: 8px;
   padding: 24px 16px 20px;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid var(--gold);
   border-radius: 10px;
-  box-shadow: 0 0 20px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .profile-pet {
@@ -745,8 +753,7 @@ h3 {
 }
 
 .stat svg {
-  color: var(--accent);
-  filter: drop-shadow(0 0 6px var(--accent));
+  color: var(--gold);
 }
 
 .stat strong {
@@ -793,11 +800,10 @@ h3 {
   align-items: center;
   gap: 16px;
   padding: 10px;
-  border: 1.5px solid var(--accent);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 70%, var(--line));
   border-radius: 10px;
   background: var(--panel);
   text-align: left;
-  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
 .choice:active {
@@ -805,10 +811,13 @@ h3 {
 }
 
 @media (hover: hover) {
-  .actions button:hover:not(:disabled),
   .choice:hover,
   .item:hover {
-    filter: brightness(1.15);
+    filter: brightness(1.12);
+  }
+
+  .token:hover:not(:disabled) .diamond {
+    scale: 1.08;
   }
 
   .tabs button:hover {
@@ -833,7 +842,6 @@ h3 {
   font-size: 22px;
   line-height: 1.1;
   color: var(--accent);
-  text-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .choice-text small {
@@ -860,8 +868,7 @@ h3 {
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--accent);
-    text-shadow: 0 0 12px var(--accent);
+    color: var(--gold);
   }
 
   .tabs {
@@ -880,7 +887,7 @@ h3 {
   }
 
   .tabs .active {
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--gold);
   }
 
   .home,
@@ -902,19 +909,24 @@ h3 {
     gap: 20px;
     overflow-y: auto;
     border-top: none;
-    border-left: 2px solid var(--accent);
+    border-left: 2px solid var(--gold);
     border-radius: 0;
-    box-shadow: -6px 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
   }
 
   .actions {
     grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+    gap: 28px 14px;
+    padding: 20px 0;
   }
 
-  .actions button {
-    padding: 22px 8px 18px;
-    font-size: 15px;
+  .diamond {
+    width: 72px;
+    height: 72px;
+  }
+
+  .token {
+    gap: 22px;
+    font-size: 14px;
   }
 
   .gone {
@@ -922,8 +934,7 @@ h3 {
   }
 
   .wardrobe-side {
-    border-left: 2px solid var(--accent);
-    box-shadow: -6px 0 24px color-mix(in srgb, var(--accent) 30%, transparent);
+    border-left: 2px solid var(--gold);
   }
 
   .model {

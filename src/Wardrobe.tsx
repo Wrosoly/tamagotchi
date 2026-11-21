@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { Check, Lock, Star, X } from 'lucide-react'
+import { Check, Lock, X } from 'lucide-react'
+import Glyph from './Glyph'
 import Pet, { Gear } from './Pet'
 import { items, slots } from './data'
 
@@ -30,7 +31,7 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
         </button>
         <h2>{t.closet}</h2>
         <span className="pill stars">
-          <Star size={16} /> {stars}
+          <Glyph name="star" size={16} /> {stars}
         </span>
         <div className="floor" />
         <div className="stage" />
@@ -69,7 +70,7 @@ export default function Wardrobe({ t, kind, worn, stars, onDone }) {
                   <small>
                     {locked ? (
                       <>
-                        <Lock size={12} /> <Star size={12} /> {item.cost}
+                        <Lock size={12} /> <Glyph name="star" size={12} /> {item.cost}
                       </>
                     ) : (
                       t[item.id]

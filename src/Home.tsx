@@ -1,8 +1,8 @@
-import { Apple, Backpack, Bath, Gamepad2, Heart, Moon, Sparkles, Star, Sun, Zap } from 'lucide-react'
+import Glyph from './Glyph'
 import Pet, { Grave, Poop } from './Pet'
 import { lovesYou, needs } from './data'
 
-const icons = { hunger: Apple, fun: Gamepad2, energy: Zap, clean: Sparkles }
+const looks = { hunger: 'feed', fun: 'play', energy: 'energy', clean: 'clean' }
 
 export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAct, onPet, onCloset, onRestart }) {
   const low = needs.find((n) => pet[n] < 25)
@@ -32,9 +32,9 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
         </button>
         {hearts > 0 && (
           <div className="hearts" key={hearts}>
-            <Heart />
-            <Heart />
-            <Heart />
+            <Glyph name="heart" />
+            <Glyph name="heart" />
+            <Glyph name="heart" />
           </div>
         )}
         {Array.from({ length: pet.poops }, (_, i) => (
@@ -45,10 +45,10 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
         {pet.asleep && <span className="zzz">Z z z</span>}
         {bubble && <p className="bubble">{bubble}</p>}
         <span className="pill stars">
-          <Star size={16} /> {stars}
+          <Glyph name="star" size={16} /> {stars}
         </span>
         <button className="pill round closet-btn" onClick={onCloset} aria-label={t.closet}>
-          <Backpack size={22} />
+          <Glyph name="bag" size={22} />
         </button>
       </section>
 
@@ -72,10 +72,9 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
             </div>
             <div className="card needs">
               {needs.map((n) => {
-                const Icon = icons[n]
                 return (
-                  <div className="need" key={n}>
-                    <Icon size={18} />
+                  <div className={`need ${looks[n]}`} key={n}>
+                    <Glyph name={looks[n]} size={18} />
                     <small>{t[n]}</small>
                     <div className="bar">
                       <div className={pet[n] < 25 ? 'bar-fill low' : 'bar-fill'} style={{ width: `${pet[n]}%` }} />
@@ -86,20 +85,28 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
             </div>
 
             <div className="actions">
-              <button className="feed" onClick={() => onAct('feed')} disabled={pet.asleep}>
-                <Apple size={28} />
+              <button className="token feed" onClick={() => onAct('feed')} disabled={pet.asleep}>
+                <span className="diamond">
+                  <Glyph name="feed" size={30} />
+                </span>
                 {t.feed}
               </button>
-              <button className="play" onClick={() => onAct('play')} disabled={pet.asleep}>
-                <Gamepad2 size={28} />
+              <button className="token play" onClick={() => onAct('play')} disabled={pet.asleep}>
+                <span className="diamond">
+                  <Glyph name="play" size={30} />
+                </span>
                 {t.play}
               </button>
-              <button className="sleep" onClick={() => onAct('sleep')}>
-                {pet.asleep ? <Sun size={28} /> : <Moon size={28} />}
+              <button className="token sleep" onClick={() => onAct('sleep')}>
+                <span className="diamond">
+                  <Glyph name={pet.asleep ? 'wake' : 'sleep'} size={30} />
+                </span>
                 {pet.asleep ? t.wake : t.sleep}
               </button>
-              <button className="wash" onClick={() => onAct('wash')} disabled={pet.asleep}>
-                <Bath size={28} />
+              <button className="token wash" onClick={() => onAct('wash')} disabled={pet.asleep}>
+                <span className="diamond">
+                  <Glyph name="clean" size={30} />
+                </span>
                 {t.wash}
               </button>
             </div>

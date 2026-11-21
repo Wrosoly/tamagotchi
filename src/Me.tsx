@@ -1,5 +1,6 @@
 import { Languages, RefreshCw } from 'lucide-react'
 import Pet from './Pet'
+import Glyph from './Glyph'
 
 export default function Me({ t, kind, dead, stats, worn, onLang, onChange }) {
   return (
@@ -12,9 +13,9 @@ export default function Me({ t, kind, dead, stats, worn, onLang, onChange }) {
       </section>
 
       <div className="stats">
-        {stats.map(([Icon, value, label]) => (
+        {stats.map(([icon, value, label]) => (
           <div className="card stat" key={label}>
-            <Icon size={24} />
+            <Glyph name={icon} size={24} />
             <strong>{value}</strong>
             <small>{label}</small>
           </div>
