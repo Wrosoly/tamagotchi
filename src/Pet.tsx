@@ -193,10 +193,10 @@ const mouths = {
 
 function HeartEye({ x }) {
   return (
-    <g style={{ filter: 'drop-shadow(0 0 4px #ff3355)' }}>
+    <g>
       <path
         d={`M${x} 102 L${x - 11} 90 Q${x - 15} 80 ${x - 7} 79 Q${x - 2} 79 ${x} 85 Q${x + 2} 79 ${x + 7} 79 Q${x + 15} 80 ${x + 11} 90 Z`}
-        fill="#ff3355"
+        fill="#c9566a"
         stroke={INK}
         strokeWidth="3"
         strokeLinejoin="round"
@@ -208,7 +208,7 @@ function HeartEye({ x }) {
 
 function Eye({ x, side, accent }) {
   return (
-    <g style={{ filter: `drop-shadow(0 0 4px ${accent})` }}>
+    <g>
       <ellipse cx={x} cy="92" rx="9.5" ry="11.5" fill={accent} />
       <ellipse cx={x} cy="94" rx="6.5" ry="8" fill={INK} opacity="0.35" />
       <ellipse cx={x} cy="93" rx="3" ry="6.5" fill={INK} />
@@ -220,8 +220,13 @@ function Eye({ x, side, accent }) {
 }
 
 function Face({ mood, accent, smitten }) {
+  const blush = useId().replace(/\W/g, '')
   return (
     <>
+      <radialGradient id={blush}>
+        <stop offset="0" stopColor="#f08a9b" stopOpacity="0.75" />
+        <stop offset="1" stopColor="#f08a9b" stopOpacity="0" />
+      </radialGradient>
       {mood === 'dead' ? (
         <Ink d="M70 84 L86 100 M86 84 L70 100 M114 84 L130 100 M130 84 L114 100" w={4} />
       ) : mood === 'sleep' ? (
@@ -237,7 +242,10 @@ function Face({ mood, accent, smitten }) {
           <Eye x={122} side={1} accent={accent} />
         </g>
       )}
-      <Ink d="M56 106 L52 112 M62 106 L58 112 M68 106 L64 112 M132 106 L128 112 M138 106 L134 112 M144 106 L140 112" w={2} color={accent} />
+      <ellipse cx="64" cy="109" rx="11" ry="6.5" fill={`url(#${blush})`} />
+      <ellipse cx="136" cy="109" rx="11" ry="6.5" fill={`url(#${blush})`} />
+      <circle cx="61" cy="107" r="1.5" fill="#fff" opacity="0.8" />
+      <circle cx="133" cy="107" r="1.5" fill="#fff" opacity="0.8" />
       <path d="M96.5 106 L103.5 106 L100 110 Z" fill={INK} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
       <path
         d={mouths[mood]}

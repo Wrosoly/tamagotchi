@@ -1,7 +1,7 @@
 export const kinds = [
-  { id: 'fox', accent: '#ff3355' },
-  { id: 'sahur', accent: '#ffd23f' },
-  { id: 'dragon', accent: '#3dff8a' },
+  { id: 'fox', accent: '#b8606f' },
+  { id: 'sahur', accent: '#c4a457' },
+  { id: 'dragon', accent: '#6a9f80' },
 ]
 
 export const items = [
