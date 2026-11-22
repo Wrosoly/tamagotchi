@@ -206,15 +206,13 @@ function HeartEye({ x }) {
   )
 }
 
-function Eye({ x, side, accent }) {
+function Eye({ x, accent }) {
   return (
     <g>
-      <ellipse cx={x} cy="92" rx="9.5" ry="11.5" fill={accent} />
-      <ellipse cx={x} cy="94" rx="6.5" ry="8" fill={INK} opacity="0.35" />
-      <ellipse cx={x} cy="93" rx="3" ry="6.5" fill={INK} />
-      <circle cx={x + 3} cy="86" r="3" fill="#fff" />
-      <circle cx={x - 3.5} cy="98" r="1.5" fill="#fff" />
-      <Ink d={`M${x - 13} 86 Q${x} 74 ${x + 13} 84 M${x + side * 13} ${side < 0 ? 86 : 84} L${x + side * 19} ${side < 0 ? 81 : 79}`} w={4.5} />
+      <ellipse cx={x} cy="92" rx="9" ry="10.5" fill={INK} />
+      <ellipse cx={x} cy="96" rx="6" ry="5" fill={accent} />
+      <circle cx={x + 3} cy="87.5" r="3.4" fill="#fff" />
+      <circle cx={x - 3} cy="97" r="1.6" fill="#fff" opacity="0.85" />
     </g>
   )
 }
@@ -238,8 +236,8 @@ function Face({ mood, accent, smitten }) {
         </g>
       ) : (
         <g className="eyes">
-          <Eye x={78} side={-1} accent={accent} />
-          <Eye x={122} side={1} accent={accent} />
+          <Eye x={78} accent={accent} />
+          <Eye x={122} accent={accent} />
         </g>
       )}
       <ellipse cx="64" cy="109" rx="11" ry="6.5" fill={`url(#${blush})`} />
