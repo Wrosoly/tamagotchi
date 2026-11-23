@@ -31,6 +31,7 @@ export default function App() {
   const [tab, setTab] = useState('home')
   const [say, setSay] = useState('')
   const [hearts, setHearts] = useState(0)
+  const [washing, setWashing] = useState(false)
   const t = strings[data.lang]
   const accent = kinds.find((k) => k.id === data.kind)?.accent ?? kinds[0].accent
   const { pet } = data
@@ -66,7 +67,12 @@ export default function App() {
     } else if (kind === 'play') {
       if (pet.energy < 15) setSay(t.tired)
       else care({ fun: Math.min(100, pet.fun + 20), energy: pet.energy - 10 }, pet.fun < 90, random(t.played))
-    } else if (kind === 'wash') care({ clean: 100, poops: 0 }, pet.clean < 90 || pet.poops > 0, t.washed)
+    } else if (kind === 'wash') setWashing(true)
+  }
+
+  function washed(done) {
+    setWashing(false)
+    if (done) care({ clean: 100, poops: 0 }, true, t.washed)
   }
 
   function cuddle() {
@@ -141,8 +147,10 @@ export default function App() {
             worn={data.worn}
             say={say}
             hearts={hearts}
+            washing={washing}
             onAct={act}
             onPet={cuddle}
+            onWashed={washed}
             onCloset={() => setTab('closet')}
             onRestart={restart}
           />

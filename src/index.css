@@ -1217,6 +1217,90 @@ h2,
   font-weight: 900;
 }
 
+.shower {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  cursor: none;
+  touch-action: none;
+  background: linear-gradient(rgba(82, 199, 222, 0.08), rgba(82, 199, 222, 0.18));
+}
+
+.dirt {
+  position: absolute;
+  width: 26px;
+  height: 20px;
+  translate: -50% -50%;
+  border: 2px solid var(--ink);
+  border-radius: 50% 40% 55% 45%;
+  background: #7a5233;
+  transition: opacity 0.1s;
+}
+
+.water {
+  position: absolute;
+  bottom: 0;
+  translate: -50% 0;
+  background: repeating-linear-gradient(180deg, rgba(205, 235, 255, 0.85) 0 14px, transparent 14px 28px);
+  mask: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent),
+    repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 9px);
+  mask-composite: intersect;
+  animation: pour 0.35s linear infinite;
+}
+
+@keyframes pour {
+  to {
+    background-position: 0 28px;
+  }
+}
+
+.shower-head {
+  position: absolute;
+  width: 64px;
+  height: 22px;
+  translate: -50% -50%;
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(#f3f6ff, #a7b6ea);
+}
+
+.shower-head::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 10px;
+  height: 100vh;
+  translate: -50% 0;
+  border: 2.5px solid var(--ink);
+  border-bottom: none;
+  background: linear-gradient(90deg, #f3f6ff, #a7b6ea);
+}
+
+.shower-hint {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  margin: 0;
+  padding: 8px 16px;
+  translate: -50% 0;
+  border: 1.5px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  border-radius: 2px;
+  background: rgba(19, 15, 29, 0.8);
+  font-family: var(--title);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.shower-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  cursor: pointer;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

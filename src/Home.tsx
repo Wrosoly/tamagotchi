@@ -1,14 +1,31 @@
 import Glyph from './Glyph'
 import Pet, { Grave, Poop } from './Pet'
+import Shower from './Shower'
 import { lovesYou, needs } from './data'
 
 const looks = { hunger: 'feed', fun: 'play', energy: 'energy', clean: 'clean' }
 
-export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAct, onPet, onCloset, onRestart }) {
+export default function Home({
+  t,
+  kind,
+  pet,
+  age,
+  stars,
+  worn,
+  say,
+  hearts,
+  washing,
+  onAct,
+  onPet,
+  onWashed,
+  onCloset,
+  onRestart,
+}) {
   const low = needs.find((n) => pet[n] < 25)
   const mood = pet.dead ? 'dead' : pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
   const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low] : ''
-  const bubble = pet.dead ? '' : say || want
+  const bubble = pet.dead || washing ? '' : say || want
+  const dirt = Math.min(9, 3 + Math.round((100 - pet.clean) / 20) + pet.poops)
   const smitten = kind === 'sahur' && !pet.dead && !pet.asleep && lovesYou(kind, pet)
 
   function tilt(e) {
@@ -25,7 +42,7 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
         <button
           className={pet.dead ? 'model ghost' : 'model'}
           onClick={onPet}
-          disabled={pet.dead || pet.asleep}
+          disabled={pet.dead || pet.asleep || washing}
           aria-label={t.names[kind]}
         >
           <Pet kind={kind} worn={worn} mood={mood} smitten={smitten} />
@@ -50,6 +67,7 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
         <button className="pill round closet-btn" onClick={onCloset} aria-label={t.closet}>
           <Glyph name="bag" size={22} />
         </button>
+        {washing && <Shower t={t} count={dirt} onDone={onWashed} />}
       </section>
 
       <section className="sheet">
@@ -85,25 +103,25 @@ export default function Home({ t, kind, pet, age, stars, worn, say, hearts, onAc
             </div>
 
             <div className="actions">
-              <button className="token feed" onClick={() => onAct('feed')} disabled={pet.asleep}>
+              <button className="token feed" onClick={() => onAct('feed')} disabled={pet.asleep || washing}>
                 <span className="diamond">
                   <Glyph name="feed" size={30} />
                 </span>
                 {t.feed}
               </button>
-              <button className="token play" onClick={() => onAct('play')} disabled={pet.asleep}>
+              <button className="token play" onClick={() => onAct('play')} disabled={pet.asleep || washing}>
                 <span className="diamond">
                   <Glyph name="play" size={30} />
                 </span>
                 {t.play}
               </button>
-              <button className="token sleep" onClick={() => onAct('sleep')}>
+              <button className="token sleep" onClick={() => onAct('sleep')} disabled={washing}>
                 <span className="diamond">
                   <Glyph name={pet.asleep ? 'wake' : 'sleep'} size={30} />
                 </span>
                 {pet.asleep ? t.wake : t.sleep}
               </button>
-              <button className="token wash" onClick={() => onAct('wash')} disabled={pet.asleep}>
+              <button className="token wash" onClick={() => onAct('wash')} disabled={pet.asleep || washing}>
                 <span className="diamond">
                   <Glyph name="clean" size={30} />
                 </span>
