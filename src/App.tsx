@@ -4,6 +4,7 @@ import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
 import Pick from './Pick'
+import Blocks from './Blocks'
 import { items, kinds, live, lovesYou, newPet } from './data'
 import { strings } from './strings'
 
@@ -32,6 +33,7 @@ export default function App() {
   const [say, setSay] = useState('')
   const [hearts, setHearts] = useState(0)
   const [washing, setWashing] = useState(false)
+  const [playing, setPlaying] = useState(false)
   const t = strings[data.lang]
   const accent = kinds.find((k) => k.id === data.kind)?.accent ?? kinds[0].accent
   const { pet } = data
@@ -66,8 +68,18 @@ export default function App() {
       else care({ hunger: Math.min(100, pet.hunger + 25) }, true, random(t.yum))
     } else if (kind === 'play') {
       if (pet.energy < 15) setSay(t.tired)
-      else care({ fun: Math.min(100, pet.fun + 20), energy: pet.energy - 10 }, pet.fun < 90, random(t.played))
+      else setPlaying(true)
     } else if (kind === 'wash') setWashing(true)
+  }
+
+  function played(lines) {
+    setPlaying(false)
+    setData({
+      ...data,
+      stars: data.stars + lines,
+      pet: { ...pet, fun: Math.min(100, pet.fun + 15 + lines * 5), energy: Math.max(0, pet.energy - 10) },
+    })
+    setSay(random(t.played))
   }
 
   function washed(done) {
@@ -136,6 +148,7 @@ export default function App() {
           ))}
         </nav>
       </header>
+      {playing && <Blocks t={t} onDone={played} />}
       <main className="screen">
         {tab === 'home' && (
           <Home

@@ -1301,6 +1301,122 @@ h2,
   cursor: pointer;
 }
 
+.sheet {
+  border-top: none;
+  border-radius: 0;
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+
+@media (min-width: 900px) {
+  .sheet::before {
+    display: none;
+  }
+}
+
+.game {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(10, 6, 16, 0.85);
+  backdrop-filter: blur(4px);
+}
+
+.game-panel {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 20px;
+}
+
+.game-head {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.game-head span {
+  color: var(--gold);
+  font-family: var(--display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.board-wrap {
+  position: relative;
+}
+
+.board {
+  width: min(260px, 70vw, (100dvh - 290px) / 2);
+  aspect-ratio: 1 / 2;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 1px;
+  padding: 2px;
+  border: 2px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  background: #0d0a14;
+}
+
+.cell {
+  background: #1a1424;
+}
+
+.cell.on {
+  border: 1px solid var(--ink);
+  background: var(--c);
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.over {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: rgba(19, 15, 29, 0.85);
+  text-align: center;
+}
+
+.over p {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+.pad {
+  display: flex;
+  gap: 8px;
+}
+
+.pad .pill {
+  width: 48px;
+  height: 42px;
+  padding: 0;
+}
+
+.keys {
+  color: var(--muted);
+  text-align: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
