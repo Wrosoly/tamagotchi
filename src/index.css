@@ -1227,15 +1227,39 @@ h2,
   background: linear-gradient(rgba(82, 199, 222, 0.08), rgba(82, 199, 222, 0.18));
 }
 
-.dirt {
+.dirt,
+.dirt::before,
+.dirt::after {
   position: absolute;
-  width: 26px;
-  height: 20px;
-  translate: -50% -50%;
   border: 2px solid var(--ink);
-  border-radius: 50% 40% 55% 45%;
-  background: #7a5233;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #fff 0 22%, transparent 24%), linear-gradient(#f3f8ff, #bcd9f2);
+}
+
+.dirt {
+  width: 28px;
+  height: 28px;
+  translate: -50% -50%;
   transition: opacity 0.1s;
+}
+
+.dirt::before,
+.dirt::after {
+  content: '';
+}
+
+.dirt::before {
+  top: -10px;
+  right: -12px;
+  width: 16px;
+  height: 16px;
+}
+
+.dirt::after {
+  bottom: -6px;
+  left: -12px;
+  width: 13px;
+  height: 13px;
 }
 
 .water {
