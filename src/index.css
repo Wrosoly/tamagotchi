@@ -1228,38 +1228,28 @@ h2,
 }
 
 .dirt,
-.dirt::before,
-.dirt::after {
+.dirt::before {
   position: absolute;
-  border: 2px solid var(--ink);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #fff 0 22%, transparent 24%), linear-gradient(#f3f8ff, #bcd9f2);
+  border: 1.5px solid #24262d;
+  border-radius: 55% 45% 50% 40%;
+  background: radial-gradient(ellipse at 35% 30%, rgba(255, 255, 255, 0.45) 0 12%, transparent 30%),
+    linear-gradient(140deg, #8d929e, #555a65 45%, #33363e);
 }
 
 .dirt {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 22px;
   translate: -50% -50%;
+  rotate: -12deg;
   transition: opacity 0.1s;
 }
 
-.dirt::before,
-.dirt::after {
-  content: '';
-}
-
 .dirt::before {
-  top: -10px;
-  right: -12px;
-  width: 16px;
-  height: 16px;
-}
-
-.dirt::after {
-  bottom: -6px;
-  left: -12px;
+  content: '';
+  top: -9px;
+  right: -10px;
   width: 13px;
-  height: 13px;
+  height: 10px;
 }
 
 .water {
