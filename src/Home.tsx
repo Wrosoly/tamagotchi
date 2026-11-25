@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Glyph from './Glyph'
 import Pet, { Grave, Poop } from './Pet'
 import Shower from './Shower'
@@ -26,6 +27,7 @@ export default function Home({
   const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low] : ''
   const bubble = pet.dead || washing ? '' : say || want
   const dirt = Math.min(9, 3 + Math.round((100 - pet.clean) / 20) + pet.poops)
+  const [grime, setGrime] = useState([])
   const smitten = kind === 'sahur' && !pet.dead && !pet.asleep && lovesYou(kind, pet)
 
   function tilt(e) {
@@ -45,7 +47,7 @@ export default function Home({
           disabled={pet.dead || pet.asleep || washing}
           aria-label={t.names[kind]}
         >
-          <Pet kind={kind} worn={worn} mood={mood} smitten={smitten} />
+          <Pet kind={kind} worn={worn} mood={mood} smitten={smitten} grime={washing ? grime : []} />
         </button>
         {hearts > 0 && (
           <div className="hearts" key={hearts}>
@@ -67,7 +69,7 @@ export default function Home({
         <button className="pill round closet-btn" onClick={onCloset} aria-label={t.closet}>
           <Glyph name="bag" size={22} />
         </button>
-        {washing && <Shower t={t} count={dirt} onDone={onWashed} />}
+        {washing && <Shower t={t} kind={kind} count={dirt} grime={grime} setGrime={setGrime} onDone={onWashed} />}
       </section>
 
       <section className="sheet">

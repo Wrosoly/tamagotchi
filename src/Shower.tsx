@@ -1,34 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
+import { makeGrime } from './Pet'
 
 const reach = 34
 
-export default function Shower({ t, count, onDone }) {
+export default function Shower({ t, kind, count, grime, setGrime, onDone }) {
   const area = useRef(null)
-  const [spots, setSpots] = useState([])
   const [head, setHead] = useState(null)
-  const clean = spots.length > 0 && spots.every((s) => s.dirt === 0)
+  const clean = grime.length > 0 && grime.every((s) => s.dirt === 0)
 
   useEffect(() => {
-    const box = area.current.getBoundingClientRect()
-    const pet = area.current.parentElement.querySelector('.model').getBoundingClientRect()
-    setSpots(
-      Array.from({ length: count }, (_, id) => ({
-        id,
-        x: pet.left - box.left + pet.width * (0.3 + Math.random() * 0.4),
-        y: pet.top - box.top + pet.height * (0.35 + Math.random() * 0.5),
-        dirt: 1,
-        turn: Math.round(Math.random() * 60 - 30),
-      })),
-    )
-  }, [count])
+    setGrime(makeGrime(kind, count))
+  }, [kind, count])
 
   useEffect(() => {
     if (!head) return
     const timer = setInterval(() => {
-      setSpots((list) =>
+      const box = area.current.getBoundingClientRect()
+      const pet = area.current.parentElement.querySelector('.model').getBoundingClientRect()
+      const scale = 200 / pet.width
+      const x = (head.x + box.left - pet.left) * scale
+      const y = (head.y + box.top - pet.top) * scale
+      setGrime((list) =>
         list.map((s) =>
-          Math.abs(s.x - head.x) < reach && s.y > head.y ? { ...s, dirt: Math.max(0, s.dirt - 0.1) } : s,
+          Math.abs(s.x - x) < reach * scale + s.r / 2 && s.y > y ? { ...s, dirt: Math.max(0, s.dirt - 0.1) } : s,
         ),
       )
     }, 60)
@@ -48,13 +43,6 @@ export default function Shower({ t, count, onDone }) {
 
   return (
     <div className="shower" ref={area} onPointerMove={aim} onPointerDown={aim} onPointerLeave={() => setHead(null)}>
-      {spots.map((s) => (
-        <span
-          key={s.id}
-          className={`dirt v${s.id % 3}`}
-          style={{ left: s.x, top: s.y, opacity: s.dirt, rotate: `${s.turn}deg` }}
-        />
-      ))}
       {head && (
         <>
           <span className="water" style={{ left: head.x, top: head.y + 12, width: reach * 2 }} />

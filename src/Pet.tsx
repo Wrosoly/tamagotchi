@@ -71,7 +71,10 @@ const front = {
     <>
       <circle cx="78" cy="91" r="16" fill="#cfe0ff" opacity="0.25" />
       <circle cx="122" cy="91" r="16" fill="#cfe0ff" opacity="0.25" />
-      <Ink d={`${ell(78, 91, 16, 16)} ${ell(122, 91, 16, 16)} M94 89 Q100 84 106 89 M62 88 L44 84 M138 88 L156 84`} w={4} />
+      <Ink
+        d={`${ell(78, 91, 16, 16)} ${ell(122, 91, 16, 16)} M94 89 Q100 84 106 89 M62 88 L44 84 M138 88 L156 84`}
+        w={4}
+      />
     </>
   ),
   shades: (
@@ -99,7 +102,11 @@ const front = {
   ),
   crown: (
     <>
-      <Part d="M70 50 L72 24 L84 38 L92 12 L100 32 L108 12 L116 38 L128 24 L130 50 Q100 56 70 50 Z" tone="deep" shift={4} />
+      <Part
+        d="M70 50 L72 24 L84 38 L92 12 L100 32 L108 12 L116 38 L128 24 L130 50 Q100 56 70 50 Z"
+        tone="deep"
+        shift={4}
+      />
       <Part d={ell(100, 42, 5, 6)} tone="red" shift={2} />
     </>
   ),
@@ -182,6 +189,124 @@ const dragon = (
 )
 
 const bodies = { fox, sahur, dragon }
+
+const outlines = {
+  fox: [
+    'M134 172 C176 172 192 130 174 104 C170 134 152 150 130 150 Z',
+    ell(100, 160, 42, 36),
+    'M50 74 L58 22 L94 50 Z',
+    'M150 74 L142 22 L106 50 Z',
+    ell(100, 92, 58, 50),
+  ],
+  sahur: [box(56, 34, 88, 160, 22), ell(100, 36, 44, 12)],
+  dragon: [
+    'M62 142 L20 110 L30 136 L16 150 L40 156 L62 164 Z',
+    'M138 142 L180 110 L170 136 L184 150 L160 156 L138 164 Z',
+    'M134 176 C180 178 196 140 182 110 L172 124 C176 146 156 158 132 156 Z',
+    ell(100, 160, 42, 36),
+    ell(100, 92, 58, 50),
+  ],
+}
+
+const anchors = {
+  fox: [
+    [78, 70],
+    [124, 74],
+    [100, 104],
+    [56, 100],
+    [146, 102],
+    [88, 158],
+    [114, 172],
+    [162, 140],
+    [70, 48],
+  ],
+  sahur: [
+    [80, 60],
+    [120, 72],
+    [100, 104],
+    [74, 128],
+    [126, 140],
+    [100, 160],
+    [82, 182],
+    [118, 186],
+    [100, 40],
+  ],
+  dragon: [
+    [80, 72],
+    [122, 76],
+    [100, 110],
+    [56, 104],
+    [88, 160],
+    [114, 174],
+    [158, 150],
+    [42, 140],
+    [168, 132],
+  ],
+}
+
+export function makeGrime(kind, count) {
+  const jitter = () => Math.random() * 12 - 6
+  return [...anchors[kind]]
+    .sort(() => Math.random() - 0.5)
+    .slice(0, count)
+    .map(([x, y], id) => ({ id, x: x + jitter(), y: y + jitter(), r: 24 + Math.random() * 10, dirt: 1 }))
+}
+
+const meshes = [
+  { size: 6, turn: 45, d: 'M0 3 H6 M3 0 V6', w: 1 },
+  { size: 7, turn: 30, d: 'M0 3.5 H7', w: 1.6 },
+  { size: 4, turn: 0, d: 'M0 2 H4 M2 0 V4', w: 0.8 },
+]
+
+function Grime({ kind, spots }) {
+  const id = useId().replace(/\W/g, '')
+  return (
+    <>
+      <defs>
+        <clipPath id={`${id}clip`}>
+          {outlines[kind].map((d) => (
+            <path key={d} d={d} />
+          ))}
+        </clipPath>
+        <radialGradient id={`${id}fade`}>
+          <stop offset="0.35" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </radialGradient>
+        {meshes.map((m, i) => (
+          <pattern
+            key={i}
+            id={`${id}p${i}`}
+            width={m.size}
+            height={m.size}
+            patternUnits="userSpaceOnUse"
+            patternTransform={`rotate(${m.turn})`}
+          >
+            <path d={m.d} stroke="#4a4e5a" strokeWidth={m.w} />
+          </pattern>
+        ))}
+        {spots.map((s) => (
+          <mask key={s.id} id={`${id}m${s.id}`}>
+            <circle cx={s.x} cy={s.y} r={s.r} fill={`url(#${id}fade)`} />
+          </mask>
+        ))}
+      </defs>
+      <g clipPath={`url(#${id}clip)`}>
+        {spots.map((s) => (
+          <g key={s.id} mask={`url(#${id}m${s.id})`} opacity={s.dirt * 0.85}>
+            <rect x={s.x - s.r} y={s.y - s.r} width={s.r * 2} height={s.r * 2} fill="#5a5e6a" opacity="0.18" />
+            <rect x={s.x - s.r} y={s.y - s.r} width={s.r * 2} height={s.r * 2} fill={`url(#${id}p${s.id % 3})`} />
+            {outlines[kind].map((d) => (
+              <path key={d} d={d} fill="none" stroke="#3e424d" strokeWidth="16" opacity="0.3" />
+            ))}
+            {outlines[kind].map((d) => (
+              <path key={d} d={d} fill="none" stroke={`url(#${id}p${s.id % 3})`} strokeWidth="12" />
+            ))}
+          </g>
+        ))}
+      </g>
+    </>
+  )
+}
 
 const mouths = {
   happy: 'M92 114 Q100 128 108 114 Z',
@@ -288,7 +413,7 @@ export function Grave() {
   )
 }
 
-export default function Pet({ kind = 'fox', worn = [], mood = 'okay', smitten = false }) {
+export default function Pet({ kind = 'fox', worn = [], mood = 'okay', smitten = false, grime = [] }) {
   const accent = kinds.find((k) => k.id === kind).accent
   return (
     <svg className={`pet ${mood}`} viewBox="0 0 200 220">
@@ -297,6 +422,7 @@ export default function Pet({ kind = 'fox', worn = [], mood = 'okay', smitten = 
       {bodies[kind]}
       <Face mood={mood} accent={accent} smitten={smitten} />
       {worn.map((id) => front[id] && <g key={id}>{front[id]}</g>)}
+      {grime.length > 0 && <Grime kind={kind} spots={grime} />}
     </svg>
   )
 }
