@@ -1227,29 +1227,29 @@ h2,
   background: linear-gradient(rgba(82, 199, 222, 0.08), rgba(82, 199, 222, 0.18));
 }
 
-.dirt,
-.dirt::before {
-  position: absolute;
-  border: 1.5px solid #24262d;
-  border-radius: 55% 45% 50% 40%;
-  background: radial-gradient(ellipse at 35% 30%, rgba(255, 255, 255, 0.45) 0 12%, transparent 30%),
-    linear-gradient(140deg, #8d929e, #555a65 45%, #33363e);
-}
-
 .dirt {
-  width: 30px;
-  height: 22px;
+  position: absolute;
+  width: 84px;
+  height: 70px;
   translate: -50% -50%;
-  rotate: -12deg;
+  mix-blend-mode: multiply;
+  mask: radial-gradient(closest-side, #000 50%, transparent);
   transition: opacity 0.1s;
 }
 
-.dirt::before {
-  content: '';
-  top: -9px;
-  right: -10px;
-  width: 13px;
-  height: 10px;
+.dirt.v0 {
+  background: repeating-linear-gradient(45deg, rgba(78, 82, 94, 0.8) 0 1.5px, transparent 1.5px 6px),
+    repeating-linear-gradient(-45deg, rgba(78, 82, 94, 0.65) 0 1.5px, transparent 1.5px 6px);
+}
+
+.dirt.v1 {
+  background: repeating-linear-gradient(30deg, rgba(70, 74, 86, 0.8) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(110, 114, 126, 0.35) 0 1px, transparent 1px 3px);
+}
+
+.dirt.v2 {
+  background: repeating-linear-gradient(90deg, rgba(78, 82, 94, 0.7) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(78, 82, 94, 0.7) 0 1px, transparent 1px 5px);
 }
 
 .water {

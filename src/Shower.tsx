@@ -18,6 +18,7 @@ export default function Shower({ t, count, onDone }) {
         x: pet.left - box.left + pet.width * (0.3 + Math.random() * 0.4),
         y: pet.top - box.top + pet.height * (0.35 + Math.random() * 0.5),
         dirt: 1,
+        turn: Math.round(Math.random() * 60 - 30),
       })),
     )
   }, [count])
@@ -48,7 +49,11 @@ export default function Shower({ t, count, onDone }) {
   return (
     <div className="shower" ref={area} onPointerMove={aim} onPointerDown={aim} onPointerLeave={() => setHead(null)}>
       {spots.map((s) => (
-        <span key={s.id} className="dirt" style={{ left: s.x, top: s.y, opacity: s.dirt, scale: 0.4 + s.dirt * 0.6 }} />
+        <span
+          key={s.id}
+          className={`dirt v${s.id % 3}`}
+          style={{ left: s.x, top: s.y, opacity: s.dirt, rotate: `${s.turn}deg` }}
+        />
       ))}
       {head && (
         <>
