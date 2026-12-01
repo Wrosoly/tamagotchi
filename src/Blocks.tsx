@@ -71,12 +71,27 @@ function merge(board, p) {
   return next
 }
 
+function spawn(piece) {
+  return { ...piece, x: 3, y: 0 }
+}
+
+function newGame() {
+  return { board: empty(), piece: newPiece(), next: newPiece(), lines: 0, pieces: 0, over: false }
+}
+
 function lock(g, p) {
   const kept = merge(g.board, p).filter((row) => row.some((v) => !v))
   const cleared = H - kept.length
   const board = [...empty().slice(0, cleared), ...kept]
-  const piece = newPiece()
-  return { board, piece, lines: g.lines + cleared, over: !fits(board, piece) }
+  const piece = spawn(g.next)
+  return {
+    board,
+    piece,
+    next: newPiece(),
+    lines: g.lines + cleared,
+    pieces: g.pieces + 1,
+    over: !fits(board, piece),
+  }
 }
 
 function step(g, action) {
@@ -94,9 +109,33 @@ function step(g, action) {
   return action === 'down' ? lock(g, g.piece) : g
 }
 
+function NextPiece({ piece, label }) {
+  const ox = Math.floor((4 - piece.m[0].length) / 2)
+  const oy = Math.floor((4 - piece.m.length) / 2)
+  return (
+    <div className="next-piece" aria-label={label}>
+      <small>{label}</small>
+      <div className="next-grid">
+        {Array.from({ length: 16 }, (_, i) => {
+          const x = (i % 4) - ox
+          const y = Math.floor(i / 4) - oy
+          const on = piece.m[y]?.[x]
+          return (
+            <span
+              key={i}
+              className={on ? 'next-cell on' : 'next-cell'}
+              style={on ? { '--c': colors[piece.c - 1] } : undefined}
+            />
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
 export default function Blocks({ t, onDone }) {
-  const [game, setGame] = useState(() => ({ board: empty(), piece: newPiece(), lines: 0, over: false }))
-  const speed = Math.max(150, 650 - game.lines * 25)
+  const [game, setGame] = useState(newGame)
+  const speed = Math.max(120, 650 - game.pieces * 8 - game.lines * 20)
 
   useEffect(() => {
     if (game.over) return
@@ -116,6 +155,27 @@ export default function Blocks({ t, onDone }) {
   }, [])
 
   const cells = game.over ? game.board : merge(game.board, game.piece)
+  const activeRows = new Set()
+  const activeCols = new Set()
+  const fallingCells = new Set()
+  if (!game.over) {
+    game.piece.m.forEach((row, dy) =>
+      row.forEach((v, dx) => {
+        if (!v) return
+        const x = game.piece.x + dx
+        const y = game.piece.y + dy
+        activeRows.add(y)
+        activeCols.add(x)
+        fallingCells.add(`${x}:${y}`)
+      }),
+    )
+  }
+  const trackSizes = (length, active, grow) =>
+    Array.from({ length }, (_, i) => (active.has(i) ? `${grow}fr` : '1fr')).join(' ')
+  const boardStyle = {
+    gridTemplateColumns: trackSizes(W, activeCols, 1.08),
+    gridTemplateRows: trackSizes(H, activeRows, 1.05),
+  }
   const move = (action) => setGame((g) => step(g, action))
 
   return (
@@ -123,15 +183,27 @@ export default function Blocks({ t, onDone }) {
       <div className="card game-panel">
         <div className="game-head">
           <h2>{t.blocks}</h2>
-          <span>
-            {t.lines} {game.lines}
-          </span>
+          <div className="game-meta">
+            <span>
+              {t.lines} {game.lines}
+            </span>
+            <NextPiece piece={game.next} label={t.next} />
+          </div>
         </div>
         <div className="board-wrap">
-          <div className="board">
-            {cells.flat().map((v, i) => (
-              <span key={i} className={v ? 'cell on' : 'cell'} style={v ? { '--c': colors[v - 1] } : undefined} />
-            ))}
+          <div className="board" style={boardStyle}>
+            {cells.flat().map((v, i) => {
+              const x = i % W
+              const y = Math.floor(i / W)
+              const falling = fallingCells.has(`${x}:${y}`)
+              return (
+                <span
+                  key={i}
+                  className={`${v ? 'cell on' : 'cell'}${falling ? ' falling' : ''}`}
+                  style={v ? { '--c': colors[v - 1] } : undefined}
+                />
+              )
+            })}
           </div>
           {game.over && (
             <div className="over">
