@@ -155,27 +155,6 @@ export default function Blocks({ t, onDone }) {
   }, [])
 
   const cells = game.over ? game.board : merge(game.board, game.piece)
-  const activeRows = new Set()
-  const activeCols = new Set()
-  const fallingCells = new Set()
-  if (!game.over) {
-    game.piece.m.forEach((row, dy) =>
-      row.forEach((v, dx) => {
-        if (!v) return
-        const x = game.piece.x + dx
-        const y = game.piece.y + dy
-        activeRows.add(y)
-        activeCols.add(x)
-        fallingCells.add(`${x}:${y}`)
-      }),
-    )
-  }
-  const trackSizes = (length, active, grow) =>
-    Array.from({ length }, (_, i) => (active.has(i) ? `${grow}fr` : '1fr')).join(' ')
-  const boardStyle = {
-    gridTemplateColumns: trackSizes(W, activeCols, 1.08),
-    gridTemplateRows: trackSizes(H, activeRows, 1.05),
-  }
   const move = (action) => setGame((g) => step(g, action))
 
   return (
@@ -191,19 +170,10 @@ export default function Blocks({ t, onDone }) {
           </div>
         </div>
         <div className="board-wrap">
-          <div className="board" style={boardStyle}>
-            {cells.flat().map((v, i) => {
-              const x = i % W
-              const y = Math.floor(i / W)
-              const falling = fallingCells.has(`${x}:${y}`)
-              return (
-                <span
-                  key={i}
-                  className={`${v ? 'cell on' : 'cell'}${falling ? ' falling' : ''}`}
-                  style={v ? { '--c': colors[v - 1] } : undefined}
-                />
-              )
-            })}
+          <div className="board">
+            {cells.flat().map((v, i) => (
+              <span key={i} className={v ? 'cell on' : 'cell'} style={v ? { '--c': colors[v - 1] } : undefined} />
+            ))}
           </div>
           {game.over && (
             <div className="over">
