@@ -25,8 +25,8 @@ export const foods = [
 ]
 
 export const stages = [
-  { id: 'baby', until: 30, size: 0.7 },
-  { id: 'kid', until: 180, size: 0.85 },
+  { id: 'baby', until: 1, size: 0.7 },
+  { id: 'kid', until: 2, size: 0.85 },
   { id: 'adult', until: Infinity, size: 1 },
 ]
 
