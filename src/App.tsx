@@ -5,7 +5,7 @@ import Wardrobe from './Wardrobe'
 import Me from './Me'
 import Pick from './Pick'
 import Blocks from './Blocks'
-import { items, kinds, live, lovesYou, newPet } from './data'
+import { items, kinds, live, lovesYou, newPet, poopSpots } from './data'
 import { strings } from './strings'
 
 const defaults = {
@@ -84,7 +84,12 @@ export default function App() {
 
   function washed(done) {
     setWashing(false)
-    if (done) care({ clean: 100, poops: 0 }, true, t.washed)
+    if (done) care({ clean: 100, poops: 0, spots: [] }, true, t.washed)
+  }
+
+  function scoop(spot) {
+    const spots = poopSpots(pet).filter((s) => s !== spot)
+    setData({ ...data, pet: { ...pet, poops: spots.length, spots } })
   }
 
   function cuddle() {
@@ -164,6 +169,7 @@ export default function App() {
             onAct={act}
             onPet={cuddle}
             onWashed={washed}
+            onScoop={scoop}
             onCloset={() => setTab('closet')}
             onRestart={restart}
           />

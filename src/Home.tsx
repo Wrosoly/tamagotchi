@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Glyph from './Glyph'
 import Pet, { Grave, Poop } from './Pet'
 import Shower from './Shower'
-import { lovesYou, needs } from './data'
+import { lovesYou, needs, poopSpots } from './data'
 
 const looks = { hunger: 'feed', fun: 'play', energy: 'energy', clean: 'clean' }
 
@@ -19,6 +19,7 @@ export default function Home({
   onAct,
   onPet,
   onWashed,
+  onScoop,
   onCloset,
   onRestart,
 }) {
@@ -56,10 +57,17 @@ export default function Home({
             <Glyph name="heart" />
           </div>
         )}
-        {Array.from({ length: pet.poops }, (_, i) => (
-          <span key={i} className="poop-spot" style={{ left: `${[10, 76, 22][i]}%` }}>
+        {poopSpots(pet).map((spot) => (
+          <button
+            key={spot}
+            className="poop-spot"
+            style={{ left: `${[10, 76, 22][spot]}%` }}
+            onClick={() => onScoop(spot)}
+            disabled={pet.dead}
+            aria-label={t.scoop}
+          >
             <Poop />
-          </span>
+          </button>
         ))}
         {pet.asleep && <span className="zzz">Z z z</span>}
         {bubble && <p className="bubble">{bubble}</p>}

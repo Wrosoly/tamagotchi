@@ -42,6 +42,8 @@ export const starveTime = 30 * 60000
 
 export const lovesYou = (kind, pet) => kind !== 'sahur' || (pet.hunger >= 60 && pet.fun >= 60)
 
+export const poopSpots = (pet) => (pet.spots ?? [0, 1, 2]).slice(0, pet.poops)
+
 export function live(pet, now) {
   if (pet.dead) return pet
   const minutes = (now - pet.last) / 60000
@@ -55,7 +57,12 @@ export function live(pet, now) {
     clean: clamp(pet.clean - minutes * (1 + pet.poops * 2)),
   }
   if (!pet.asleep && now > pet.nextPoop) {
-    next.poops = Math.min(pet.poops + 1, 3)
+    const spots = poopSpots(pet)
+    const free = [0, 1, 2].find((i) => !spots.includes(i))
+    if (free !== undefined) {
+      next.poops = spots.length + 1
+      next.spots = [...spots, free]
+    }
     next.nextPoop = now + 180000
   }
   if (next.asleep && next.energy === 100) next.asleep = false
