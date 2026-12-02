@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Glyph from './Glyph'
 import Home from './Home'
 import Wardrobe from './Wardrobe'
 import Me from './Me'
 import Pick from './Pick'
 import Blocks from './Blocks'
-import { items, kinds, live, lovesYou, newPet, poopSpots } from './data'
+import { foods, items, kinds, live, lovesYou, namesItself, newPet, poopSpots, stageOf } from './data'
 import { strings } from './strings'
 
 const defaults = {
   kind: null,
+  name: '',
   pet: newPet(),
   stars: 0,
   worn: ['glasses'],
@@ -37,6 +38,9 @@ export default function App() {
   const t = strings[data.lang]
   const accent = kinds.find((k) => k.id === data.kind)?.accent ?? kinds[0].accent
   const { pet } = data
+  const name = namesItself(data.kind) || !data.name ? t.names[data.kind] : data.name
+  const stage = stageOf(pet, Date.now())
+  const lastStage = useRef(stage.id)
 
   useEffect(() => {
     const timer = setInterval(() => setData((d) => ({ ...d, pet: live(d.pet, Date.now()) })), 1000)
@@ -51,6 +55,12 @@ export default function App() {
   }, [data])
 
   useEffect(() => {
+    if (lastStage.current === stage.id) return
+    lastStage.current = stage.id
+    if (!pet.dead && t.grew[stage.id]) setSay(t.grew[stage.id])
+  }, [stage.id])
+
+  useEffect(() => {
     if (!say) return
     const timer = setTimeout(() => setSay(''), 2500)
     return () => clearTimeout(timer)
@@ -63,13 +73,22 @@ export default function App() {
 
   function act(kind) {
     if (kind === 'sleep') care({ asleep: !pet.asleep }, false, pet.asleep ? t.morning : t.night)
-    else if (kind === 'feed') {
-      if (pet.hunger > 90) setSay(t.full)
-      else care({ hunger: Math.min(100, pet.hunger + 25) }, true, random(t.yum))
-    } else if (kind === 'play') {
+    else if (kind === 'play') {
       if (pet.energy < 15) setSay(t.tired)
       else setPlaying(true)
     } else if (kind === 'wash') setWashing(true)
+  }
+
+  function eat(id) {
+    const food = foods.find((f) => f.id === id)
+    if (pet.hunger > 90) return setSay(t.full)
+    if (food.cost > data.stars) return setSay(t.needStars)
+    setData({
+      ...data,
+      stars: data.stars - food.cost + (food.cost ? 0 : 1),
+      pet: { ...pet, hunger: Math.min(100, pet.hunger + food.hunger), fun: Math.min(100, pet.fun + food.fun) },
+    })
+    setSay(random(t.yum))
   }
 
   function played(lines) {
@@ -89,7 +108,12 @@ export default function App() {
 
   function scoop(spot) {
     const spots = poopSpots(pet).filter((s) => s !== spot)
-    setData({ ...data, pet: { ...pet, poops: spots.length, spots } })
+    setData({
+      ...data,
+      stars: data.stars + 1,
+      pet: { ...pet, poops: spots.length, spots, clean: Math.min(100, pet.clean + 5) },
+    })
+    setSay(random(t.scooped))
   }
 
   function cuddle() {
@@ -107,11 +131,15 @@ export default function App() {
     setTab('home')
   }
 
-  function pick(kind) {
-    setData({ ...data, kind, pet: newPet() })
-    setSay(t.hello(t.names[kind]))
+  function pick(kind, picked = '') {
+    const newName = namesItself(kind) ? '' : picked
+    setData({ ...data, kind, name: newName, pet: newPet() })
+    lastStage.current = 'baby'
+    setSay(t.hello(newName || t.names[kind]))
     setTab('home')
   }
+
+  const rename = (picked) => setData({ ...data, name: picked })
 
   const toggleLang = () => setData({ ...data, lang: data.lang === 'en' ? 'zh' : 'en' })
 
@@ -159,6 +187,8 @@ export default function App() {
           <Home
             t={t}
             kind={data.kind}
+            name={name}
+            stage={stage}
             pet={pet}
             age={age}
             stars={data.stars}
@@ -167,6 +197,7 @@ export default function App() {
             hearts={hearts}
             washing={washing}
             onAct={act}
+            onEat={eat}
             onPet={cuddle}
             onWashed={washed}
             onScoop={scoop}
@@ -179,11 +210,14 @@ export default function App() {
           <Me
             t={t}
             kind={data.kind}
+            name={name}
+            stage={stage}
             dead={pet.dead}
             stats={stats}
             worn={data.worn}
             onLang={toggleLang}
             onChange={restart}
+            onRename={rename}
           />
         )}
       </main>

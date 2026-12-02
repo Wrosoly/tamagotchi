@@ -128,13 +128,13 @@ h3 {
   left: 50%;
   bottom: 28px;
   z-index: 2;
-  width: 160px;
+  width: calc(160px * var(--grow, 1));
   padding: 0;
   border: none;
   background: none;
   translate: -50% 0;
   transform: perspective(600px) rotateY(var(--turn, 0deg));
-  transition: transform 0.3s;
+  transition: transform 0.3s, width 1.2s ease-out;
 }
 
 .model:disabled {
@@ -957,7 +957,7 @@ h3 {
 
   .model {
     bottom: 130px;
-    width: min(300px, 26vw);
+    width: calc(min(300px, 26vw) * var(--grow, 1));
   }
 
   .stage {
@@ -1473,4 +1473,93 @@ h2,
     animation: none !important;
     transition: none !important;
   }
+}
+
+.food-menu {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+
+.food-menu .actions {
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.price {
+  margin-top: -10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.token.pricey .diamond {
+  opacity: 0.5;
+}
+
+.token.pricey .price {
+  color: var(--red);
+}
+
+.name-form {
+  justify-items: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.name-form .choice-pet {
+  width: 180px;
+}
+
+.name-form .done-btn {
+  max-width: 320px;
+}
+
+.name-input {
+  width: 100%;
+  max-width: 320px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent);
+  border-radius: 2px;
+  background: var(--night);
+  color: var(--text);
+  font-family: var(--title);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.name-input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.rename {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.rename .name-input {
+  max-width: 240px;
+  font-size: 18px;
+  padding: 8px 10px;
+}
+
+.stage-tag {
+  color: var(--gold);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.only-name {
+  color: var(--muted);
+  font-style: italic;
+  text-align: center;
 }

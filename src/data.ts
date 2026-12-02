@@ -18,6 +18,25 @@ export const items = [
 
 export const slots = ['all', 'head', 'face', 'neck', 'back']
 
+export const foods = [
+  { id: 'apple', glyph: 'feed', cost: 0, hunger: 25, fun: 0 },
+  { id: 'fish', glyph: 'fish', cost: 3, hunger: 50, fun: 0 },
+  { id: 'cake', glyph: 'cake', cost: 6, hunger: 30, fun: 25 },
+]
+
+export const stages = [
+  { id: 'baby', until: 30, size: 0.7 },
+  { id: 'kid', until: 180, size: 0.85 },
+  { id: 'adult', until: Infinity, size: 1 },
+]
+
+export const stageOf = (pet, now) => {
+  const minutes = ((pet.dead ? pet.diedAt : now) - pet.born) / 60000
+  return stages.find((s) => minutes < s.until)
+}
+
+export const namesItself = (kind) => kind === 'sahur'
+
 export const needs = ['hunger', 'fun', 'energy', 'clean']
 
 const clamp = (n) => Math.max(0, Math.min(100, n))
