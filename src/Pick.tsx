@@ -1,10 +1,19 @@
 import { useState } from 'react'
 import { Languages } from 'lucide-react'
 import Pet from './Pet'
-import { kinds, namesItself } from './data'
+import { kinds, namesItself, type Kind } from './data'
+import type { Strings } from './strings'
 
-export default function Pick({ t, onPick, onLang }) {
-  const [naming, setNaming] = useState(null)
+export default function Pick({
+  t,
+  onPick,
+  onLang,
+}: {
+  t: Strings
+  onPick: (kind: Kind, name?: string) => void
+  onLang: () => void
+}) {
+  const [naming, setNaming] = useState<Kind | null>(null)
 
   if (naming) {
     return (
@@ -16,7 +25,7 @@ export default function Pick({ t, onPick, onLang }) {
         }}
       >
         <h1>{t.namePrompt}</h1>
-        <span className="stage-bg choice-pet" style={{ '--accent': kinds.find((k) => k.id === naming).accent }}>
+        <span className="stage-bg choice-pet" style={{ '--accent': kinds.find((k) => k.id === naming)?.accent }}>
           <Pet kind={naming} mood="happy" />
         </span>
         <input

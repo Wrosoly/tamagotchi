@@ -2,14 +2,27 @@ import { useState } from 'react'
 import { Check, Lock, X } from 'lucide-react'
 import Glyph from './Glyph'
 import Pet, { Gear } from './Pet'
-import { items, slots } from './data'
+import { items, slots, type Item, type ItemId, type Kind } from './data'
+import type { Strings } from './strings'
 
-export default function Wardrobe({ t, kind, worn, stars, onDone }) {
+export default function Wardrobe({
+  t,
+  kind,
+  worn,
+  stars,
+  onDone,
+}: {
+  t: Strings
+  kind: Kind
+  worn: ItemId[]
+  stars: number
+  onDone: (picked: ItemId[]) => void
+}) {
   const [picked, setPicked] = useState(worn)
-  const [slot, setSlot] = useState('all')
+  const [slot, setSlot] = useState<(typeof slots)[number]>('all')
   const [tip, setTip] = useState('')
 
-  function pick(item) {
+  function pick(item: Item) {
     if (item.cost > stars) {
       setTip(t.unlock(item.cost))
       return

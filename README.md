@@ -44,6 +44,16 @@ npm run build
 
 A kész állományok a `dist` könyvtárba kerülnek.
 
+### Típusellenőrzés
+
+A projekt TypeScriptben készült. A típusok ellenőrzése:
+
+```sh
+npm run typecheck
+```
+
+Az `npm run build` is lefuttatja ezt az ellenőrzést.
+
 ### Éles build helyi ellenőrzése
 
 ```sh

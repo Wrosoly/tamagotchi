@@ -1,12 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { X } from 'lucide-react'
-import { makeGrime } from './Pet'
+import { makeGrime, type GrimeSpot } from './Pet'
+import type { Kind } from './data'
+import type { Strings } from './strings'
 
 const reach = 34
 
-export default function Shower({ t, kind, count, grime, setGrime, onDone }) {
-  const area = useRef(null)
-  const [head, setHead] = useState(null)
+export default function Shower({
+  t,
+  kind,
+  count,
+  grime,
+  setGrime,
+  onDone,
+}: {
+  t: Strings
+  kind: Kind
+  count: number
+  grime: GrimeSpot[]
+  setGrime: (update: GrimeSpot[] | ((list: GrimeSpot[]) => GrimeSpot[])) => void
+  onDone: (done: boolean) => void
+}) {
+  const area = useRef<HTMLDivElement>(null)
+  const [head, setHead] = useState<{ x: number; y: number } | null>(null)
   const clean = grime.length > 0 && grime.every((s) => s.dirt === 0)
 
   useEffect(() => {
@@ -16,8 +32,11 @@ export default function Shower({ t, kind, count, grime, setGrime, onDone }) {
   useEffect(() => {
     if (!head) return
     const timer = setInterval(() => {
-      const box = area.current.getBoundingClientRect()
-      const pet = area.current.parentElement.querySelector('.model').getBoundingClientRect()
+      const shower = area.current
+      const model = shower?.parentElement?.querySelector('.model')
+      if (!shower || !model) return
+      const box = shower.getBoundingClientRect()
+      const pet = model.getBoundingClientRect()
       const scale = 200 / pet.width
       const x = (head.x + box.left - pet.left) * scale
       const y = (head.y + box.top - pet.top) * scale
@@ -36,8 +55,8 @@ export default function Shower({ t, kind, count, grime, setGrime, onDone }) {
     return () => clearTimeout(timer)
   }, [clean])
 
-  function aim(e) {
-    const box = area.current.getBoundingClientRect()
+  function aim(e: PointerEvent<HTMLDivElement>) {
+    const box = e.currentTarget.getBoundingClientRect()
     setHead({ x: e.clientX - box.left, y: e.clientY - box.top })
   }
 

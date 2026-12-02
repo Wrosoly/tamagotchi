@@ -1,10 +1,31 @@
 import { useEffect, useState } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronsDown, RotateCw } from 'lucide-react'
+import type { Strings } from './strings'
+
+type Shape = number[][]
+type Board = number[][]
+type Action = 'left' | 'right' | 'rotate' | 'down' | 'drop'
+
+interface Piece {
+  m: Shape
+  c: number
+  x: number
+  y: number
+}
+
+interface Game {
+  board: Board
+  piece: Piece
+  next: Piece
+  lines: number
+  pieces: number
+  over: boolean
+}
 
 const W = 10
 const H = 20
 
-const shapes = [
+const shapes: Shape[] = [
   [[1, 1, 1, 1]],
   [
     [1, 1],
@@ -34,7 +55,7 @@ const shapes = [
 
 const colors = ['#52c7de', '#f2c14e', '#c86bd6', '#6f86e0', '#e88a3c', '#e8475f', '#62cf8f']
 
-const keys = {
+const keys: Record<string, Action> = {
   ArrowLeft: 'left',
   a: 'left',
   ArrowRight: 'right',
@@ -46,16 +67,16 @@ const keys = {
   ' ': 'drop',
 }
 
-const empty = () => Array.from({ length: H }, () => Array(W).fill(0))
+const empty = (): Board => Array.from({ length: H }, () => Array<number>(W).fill(0))
 
-const rotate = (m) => m[0].map((_, i) => m.map((row) => row[i]).reverse())
+const rotate = (m: Shape): Shape => m[0].map((_, i) => m.map((row) => row[i]).reverse())
 
-function newPiece() {
+function newPiece(): Piece {
   const k = Math.floor(Math.random() * shapes.length)
   return { m: shapes[k], c: k + 1, x: 3, y: 0 }
 }
 
-function fits(board, p) {
+function fits(board: Board, p: Piece) {
   return p.m.every((row, dy) =>
     row.every((v, dx) => {
       const x = p.x + dx
@@ -65,21 +86,21 @@ function fits(board, p) {
   )
 }
 
-function merge(board, p) {
+function merge(board: Board, p: Piece) {
   const next = board.map((row) => [...row])
   p.m.forEach((row, dy) => row.forEach((v, dx) => v && (next[p.y + dy][p.x + dx] = p.c)))
   return next
 }
 
-function spawn(piece) {
+function spawn(piece: Piece): Piece {
   return { ...piece, x: 3, y: 0 }
 }
 
-function newGame() {
+function newGame(): Game {
   return { board: empty(), piece: newPiece(), next: newPiece(), lines: 0, pieces: 0, over: false }
 }
 
-function lock(g, p) {
+function lock(g: Game, p: Piece): Game {
   const kept = merge(g.board, p).filter((row) => row.some((v) => !v))
   const cleared = H - kept.length
   const board = [...empty().slice(0, cleared), ...kept]
@@ -94,7 +115,7 @@ function lock(g, p) {
   }
 }
 
-function step(g, action) {
+function step(g: Game, action: Action): Game {
   if (g.over) return g
   const p = { ...g.piece }
   if (action === 'left') p.x--
@@ -109,7 +130,7 @@ function step(g, action) {
   return action === 'down' ? lock(g, g.piece) : g
 }
 
-function NextPiece({ piece, label }) {
+function NextPiece({ piece, label }: { piece: Piece; label: string }) {
   const ox = Math.floor((4 - piece.m[0].length) / 2)
   const oy = Math.floor((4 - piece.m.length) / 2)
   return (
@@ -133,7 +154,7 @@ function NextPiece({ piece, label }) {
   )
 }
 
-export default function Blocks({ t, onDone }) {
+export default function Blocks({ t, onDone }: { t: Strings; onDone: (lines: number) => void }) {
   const [game, setGame] = useState(newGame)
   const speed = Math.max(120, 650 - game.pieces * 8 - game.lines * 20)
 
@@ -144,7 +165,7 @@ export default function Blocks({ t, onDone }) {
   }, [speed, game.over])
 
   useEffect(() => {
-    function press(e) {
+    function press(e: KeyboardEvent) {
       const action = keys[e.key]
       if (!action) return
       e.preventDefault()
@@ -155,7 +176,7 @@ export default function Blocks({ t, onDone }) {
   }, [])
 
   const cells = game.over ? game.board : merge(game.board, game.piece)
-  const move = (action) => setGame((g) => step(g, action))
+  const move = (action: Action) => setGame((g) => step(g, action))
 
   return (
     <div className="game">

@@ -2,9 +2,33 @@ import { useState } from 'react'
 import { Languages, Pencil, RefreshCw } from 'lucide-react'
 import Pet from './Pet'
 import Glyph from './Glyph'
-import { namesItself } from './data'
+import { namesItself, type ItemId, type Kind, type Stage } from './data'
+import type { GlyphName } from './Glyph'
+import type { Strings } from './strings'
 
-export default function Me({ t, kind, name, stage, dead, stats, worn, onLang, onChange, onRename }) {
+export default function Me({
+  t,
+  kind,
+  name,
+  stage,
+  dead,
+  stats,
+  worn,
+  onLang,
+  onChange,
+  onRename,
+}: {
+  t: Strings
+  kind: Kind
+  name: string
+  stage: Stage
+  dead: boolean
+  stats: [GlyphName, string | number, string][]
+  worn: ItemId[]
+  onLang: () => void
+  onChange: () => void
+  onRename: (name: string) => void
+}) {
   const [editing, setEditing] = useState(false)
 
   return (

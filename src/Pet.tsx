@@ -1,9 +1,21 @@
-import { useId } from 'react'
-import { kinds } from './data'
+import { useId, type ReactNode } from 'react'
+import { kinds, type ItemId, type Kind } from './data'
+
+export type Mood = 'happy' | 'okay' | 'sad' | 'sleep' | 'dead'
+
+export interface GrimeSpot {
+  id: number
+  x: number
+  y: number
+  r: number
+  dirt: number
+}
 
 const INK = '#151833'
 
-const tones = {
+type Tone = 'paper' | 'deep' | 'red' | 'silver' | 'gold'
+
+const tones: Record<Tone, [string, string]> = {
   paper: ['#f3f6ff', '#a7b6ea'],
   deep: ['#2c3270', '#1a1e4a'],
   red: ['#ff3355', '#b81d3c'],
@@ -11,12 +23,12 @@ const tones = {
   gold: ['#ffd23f', '#c99a12'],
 }
 
-const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`
+const ell = (cx: number, cy: number, rx: number, ry: number) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`
 
-const box = (x, y, w, h, r) =>
+const box = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}Z`
 
-function Part({ d, tone = 'paper', shift = 7 }) {
+function Part({ d, tone = 'paper', shift = 7 }: { d: string; tone?: Tone; shift?: number }) {
   const id = useId().replace(/\W/g, '')
   const [fill, shade] = tones[tone]
   return (
@@ -33,11 +45,11 @@ function Part({ d, tone = 'paper', shift = 7 }) {
   )
 }
 
-function Ink({ d, w = 3, color = INK }) {
+function Ink({ d, w = 3, color = INK }: { d: string; w?: number; color?: string }) {
   return <path d={d} fill="none" stroke={color} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" />
 }
 
-function Strap({ d }) {
+function Strap({ d }: { d: string }) {
   return (
     <>
       <Ink d={d} w={10} />
@@ -46,11 +58,11 @@ function Strap({ d }) {
   )
 }
 
-const behind = {
+const behind: Partial<Record<ItemId, ReactNode>> = {
   backpack: <Part d={box(44, 128, 112, 70, 24)} tone="deep" />,
 }
 
-const front = {
+const front: Partial<Record<ItemId, ReactNode>> = {
   backpack: <Strap d="M72 132 Q64 160 70 190 M128 132 Q136 160 130 190" />,
   scarf: (
     <>
@@ -124,7 +136,7 @@ const front = {
   ),
 }
 
-const views = {
+const views: Record<ItemId, string> = {
   backpack: '36 118 128 86',
   scarf: '46 124 108 78',
   medal: '74 124 52 66',
@@ -188,9 +200,9 @@ const dragon = (
   </>
 )
 
-const bodies = { fox, sahur, dragon }
+const bodies: Record<Kind, ReactNode> = { fox, sahur, dragon }
 
-const outlines = {
+const outlines: Record<Kind, string[]> = {
   fox: [
     'M134 172 C176 172 192 130 174 104 C170 134 152 150 130 150 Z',
     ell(100, 160, 42, 36),
@@ -208,7 +220,7 @@ const outlines = {
   ],
 }
 
-const anchors = {
+const anchors: Record<Kind, [number, number][]> = {
   fox: [
     [78, 70],
     [124, 74],
@@ -244,7 +256,7 @@ const anchors = {
   ],
 }
 
-export function makeGrime(kind, count) {
+export function makeGrime(kind: Kind, count: number): GrimeSpot[] {
   const jitter = () => Math.random() * 12 - 6
   return [...anchors[kind]]
     .sort(() => Math.random() - 0.5)
@@ -258,7 +270,7 @@ const meshes = [
   { size: 4, turn: 0, d: 'M0 2 H4 M2 0 V4', w: 0.8 },
 ]
 
-function Grime({ kind, spots }) {
+function Grime({ kind, spots }: { kind: Kind; spots: GrimeSpot[] }) {
   const id = useId().replace(/\W/g, '')
   return (
     <>
@@ -308,7 +320,7 @@ function Grime({ kind, spots }) {
   )
 }
 
-const mouths = {
+const mouths: Record<Mood, string> = {
   happy: 'M92 114 Q100 128 108 114 Z',
   okay: 'M92 114 Q96 119 100 114 Q104 119 108 114',
   sad: 'M93 121 Q100 113 107 121',
@@ -316,7 +328,7 @@ const mouths = {
   dead: 'M92 118 L108 118',
 }
 
-function HeartEye({ x }) {
+function HeartEye({ x }: { x: number }) {
   return (
     <g>
       <path
@@ -331,7 +343,7 @@ function HeartEye({ x }) {
   )
 }
 
-function Eye({ x, accent }) {
+function Eye({ x, accent }: { x: number; accent: string }) {
   return (
     <g>
       <ellipse cx={x} cy="92" rx="9" ry="10.5" fill={INK} />
@@ -342,7 +354,7 @@ function Eye({ x, accent }) {
   )
 }
 
-function Face({ mood, accent, smitten }) {
+function Face({ mood, accent, smitten }: { mood: Mood; accent: string; smitten: boolean }) {
   const blush = useId().replace(/\W/g, '')
   return (
     <>
@@ -382,7 +394,7 @@ function Face({ mood, accent, smitten }) {
   )
 }
 
-export function Gear({ id }) {
+export function Gear({ id }: { id: ItemId }) {
   return (
     <svg className="gear" viewBox={views[id]}>
       {behind[id]}
@@ -413,8 +425,20 @@ export function Grave() {
   )
 }
 
-export default function Pet({ kind = 'fox', worn = [], mood = 'okay', smitten = false, grime = [] }) {
-  const accent = kinds.find((k) => k.id === kind).accent
+export default function Pet({
+  kind = 'fox',
+  worn = [],
+  mood = 'okay',
+  smitten = false,
+  grime = [],
+}: {
+  kind?: Kind
+  worn?: ItemId[]
+  mood?: Mood
+  smitten?: boolean
+  grime?: GrimeSpot[]
+}) {
+  const accent = kinds.find((k) => k.id === kind)?.accent ?? kinds[0].accent
   return (
     <svg className={`pet ${mood}`} viewBox="0 0 200 220">
       <ellipse cx="100" cy="210" rx="52" ry="7" fill={INK} opacity="0.35" />

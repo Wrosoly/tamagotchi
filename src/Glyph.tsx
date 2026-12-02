@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react'
+
 const rays = Array.from({ length: 8 }, (_, i) => {
   const a = (i * Math.PI) / 4
-  const p = (r, da) => `${24 + Math.cos(a + da) * r} ${24 + Math.sin(a + da) * r}`
+  const p = (r: number, da: number) => `${24 + Math.cos(a + da) * r} ${24 + Math.sin(a + da) * r}`
   return `M${p(14, -0.2)} L${p(23, 0)} L${p(14, 0.2)} Z`
 }).join(' ')
 
@@ -54,9 +56,11 @@ const paths = {
   bag: (
     <path d="M17 10 Q17 3 24 3 Q31 3 31 10 L38 12 L42 22 L42 45 L6 45 L6 22 L10 12 Z M20 10 L28 10 Q28 7 24 7 Q20 7 20 10 Z M15 28 L33 28 L33 36 L15 36 Z" />
   ),
-}
+} satisfies Record<string, ReactNode>
 
-export default function Glyph({ name, size = 24 }) {
+export type GlyphName = keyof typeof paths
+
+export default function Glyph({ name, size = 24 }: { name: GlyphName; size?: number }) {
   return (
     <svg className="glyph" viewBox="0 0 48 48" width={size} height={size} fill="currentColor" fillRule="evenodd" aria-hidden="true">
       {paths[name]}

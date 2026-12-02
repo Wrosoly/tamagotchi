@@ -1,10 +1,29 @@
-import { useState } from 'react'
+import { useState, type PointerEvent } from 'react'
 import Glyph from './Glyph'
-import Pet, { Grave, Poop } from './Pet'
+import Pet, { Grave, Poop, type GrimeSpot, type Mood } from './Pet'
 import Shower from './Shower'
-import { foods, lovesYou, needs, poopSpots } from './data'
+import {
+  foods,
+  lovesYou,
+  needs,
+  poopSpots,
+  type Food,
+  type ItemId,
+  type Kind,
+  type Need,
+  type PetState,
+  type Stage,
+} from './data'
+import type { Strings } from './strings'
 
-const looks = { hunger: 'feed', fun: 'play', energy: 'energy', clean: 'clean' }
+export type Act = 'play' | 'sleep' | 'wash'
+
+const looks: Record<Need, 'feed' | 'play' | 'energy' | 'clean'> = {
+  hunger: 'feed',
+  fun: 'play',
+  energy: 'energy',
+  clean: 'clean',
+}
 
 export default function Home({
   t,
@@ -25,17 +44,36 @@ export default function Home({
   onScoop,
   onCloset,
   onRestart,
+}: {
+  t: Strings
+  kind: Kind
+  name: string
+  stage: Stage
+  pet: PetState
+  age: string
+  stars: number
+  worn: ItemId[]
+  say: string
+  hearts: number
+  washing: boolean
+  onAct: (act: Act) => void
+  onEat: (food: Food['id']) => void
+  onPet: () => void
+  onWashed: (done: boolean) => void
+  onScoop: (spot: number) => void
+  onCloset: () => void
+  onRestart: () => void
 }) {
   const low = needs.find((n) => pet[n] < 25)
-  const mood = pet.dead ? 'dead' : pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
+  const mood: Mood = pet.dead ? 'dead' : pet.asleep ? 'sleep' : say ? 'happy' : low ? 'sad' : 'okay'
   const want = pet.hungrySince ? t.starving : low && !pet.asleep ? t.wants[low] : ''
   const bubble = pet.dead || washing ? '' : say || want
   const dirt = Math.min(9, 3 + Math.round((100 - pet.clean) / 20) + pet.poops)
-  const [grime, setGrime] = useState([])
+  const [grime, setGrime] = useState<GrimeSpot[]>([])
   const [menu, setMenu] = useState(false)
   const smitten = kind === 'sahur' && !pet.dead && !pet.asleep && lovesYou(kind, pet)
 
-  function tilt(e) {
+  function tilt(e: PointerEvent<HTMLElement>) {
     const box = e.currentTarget.getBoundingClientRect()
     e.currentTarget.style.setProperty('--turn', `${((e.clientX - box.left) / box.width - 0.5) * 30}deg`)
   }
